@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propelo — Smart Property Matching</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-light:#F5E6C0;--gold-dark:#8A6A1F;
+  --navy:#0D1B2A;--navy-mid:#1B2F44;--navy-light:#2D4A63;
+  --slate:#4A5568;--slate-light:#718096;
+  --bg:#F8F6F0;--bg-card:#FFFFFF;
+  --success:#2D6A4F;--success-light:#D8F3DC;
+  --text-primary:#0D1B2A;--text-secondary:#4A5568;--text-muted:#718096;
+  --border:#E2DDD3;--border-focus:#C9A84C;
+  --radius:12px;--radius-lg:20px;
+  --shadow:0 4px 24px rgba(13,27,42,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-primary);min-height:100vh}
+
+/* ── Layout ── */
+.app-wrap{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+
+/* ── Header ── */
+.header{text-align:center;padding:40px 0 32px}
+.logo{font-family:'Playfair Display',serif;font-size:42px;font-weight:600;color:var(--navy);letter-spacing:-1px}
+.logo span{color:var(--gold)}
+.tagline{font-size:15px;color:var(--text-secondary);margin-top:6px;font-weight:300;letter-spacing:0.3px}
+
+/* ── Progress ── */
+.progress-wrap{margin-bottom:32px}
+.progress-steps{display:flex;justify-content:space-between;position:relative;margin-bottom:8px}
+.progress-steps::before{content:'';position:absolute;top:16px;left:0;right:0;height:2px;background:var(--border)}
+.progress-bar{position:absolute;top:16px;left:0;height:2px;background:var(--gold);transition:width 0.4s ease}
+.step-dot{width:32px;height:32px;border-radius:50%;background:var(--bg-card);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--text-muted);z-index:1;transition:all 0.3s;flex-shrink:0}
+.step-dot.active{background:var(--gold);border-color:var(--gold);color:#fff}
+.step-dot.done{background:var(--navy);border-color:var(--navy);color:#fff}
+.progress-label{text-align:center;font-size:13px;color:var(--text-muted)}
+.progress-label strong{color:var(--gold)}
+
+/* ── Card ── */
+.card{background:var(--bg-card);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px;animation:fadeUp 0.3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Step header ── */
+.step-header{margin-bottom:24px}
+.step-num{font-size:11px;font-weight:500;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.step-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--navy);line-height:1.2}
+.step-sub{font-size:14px;color:var(--text-muted);margin-top:6px}
+
+/* ── Form elements ── */
+.field-label{font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:8px;display:block}
+.field-group{margin-bottom:20px}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+  width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--radius);
+  font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text-primary);background:#fff;
+  transition:border 0.2s;outline:none;-webkit-appearance:none;appearance:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.12)}
+textarea{resize:vertical;min-height:80px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23718096' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+
+/* ── Chips ── */
+.chip-grid{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 16px;border-radius:100px;border:1.5px solid var(--border);font-size:13px;color:var(--text-secondary);cursor:pointer;transition:all 0.2s;background:#fff;user-select:none;white-space:nowrap}
+.chip:hover{border-color:var(--gold);color:var(--gold-dark)}
+.chip.selected{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.selected-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* ── Range sliders ── */
+.range-wrap{padding:4px 0}
+.range-vals{display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-bottom:6px}
+.range-val{font-size:15px;font-weight:500;color:var(--navy)}
+input[type=range]{width:100%;height:4px;-webkit-appearance:none;border-radius:2px;background:var(--border);outline:none;border:none;padding:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--navy);border:3px solid var(--gold);cursor:pointer;transition:transform 0.15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--navy);border:3px solid var(--gold);cursor:pointer}
+
+/* ── Grid ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.grid-2{grid-template-columns:1fr}}
+
+/* ── Importance matrix ── */
+.importance-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.importance-row:last-child{border-bottom:none}
+.imp-label{flex:1;font-size:14px;color:var(--text-primary)}
+.imp-stars{display:flex;gap:4px}
+.imp-star{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all 0.15s;background:#fff}
+.imp-star.lit{background:var(--gold-light);border-color:var(--gold);color:var(--gold-dark)}
+
+/* ── Score card ── */
+.score-wrap{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);border-radius:var(--radius-lg);padding:28px;color:#fff;text-align:center;margin-bottom:20px}
+.score-label{font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.score-num{font-family:'Playfair Display',serif;font-size:64px;font-weight:600;color:var(--gold);line-height:1}
+.score-tag{font-size:14px;color:rgba(255,255,255,0.8);margin-top:6px}
+.score-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+@media(max-width:480px){.score-bars{grid-template-columns:1fr}}
+.score-bar-item{background:rgba(255,255,255,0.08);border-radius:10px;padding:12px;text-align:left}
+.sbi-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+.sbi-bar{height:4px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden}
+.sbi-fill{height:100%;border-radius:2px;background:var(--gold);transition:width 0.8s ease}
+.sbi-val{font-size:13px;font-weight:500;color:#fff;margin-top:4px}
+
+/* ── Insights grid ── */
+.insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+@media(max-width:560px){.insights-grid{grid-template-columns:1fr}}
+.insight-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.ic-icon{font-size:20px;margin-bottom:8px}
+.ic-title{font-size:12px;font-weight:500;color:var(--gold-dark);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.ic-text{font-size:13px;color:var(--text-secondary);line-height:1.5}
+
+/* ── Lead form ── */
+.lead-form{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);border-radius:var(--radius-lg);padding:28px}
+.lead-form .step-title{color:#fff}
+.lead-form .step-num{color:var(--gold)}
+.lead-form .step-sub{color:rgba(255,255,255,0.6)}
+.lead-form input,.lead-form select{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff}
+.lead-form input::placeholder{color:rgba(255,255,255,0.4)}
+.lead-form input:focus,.lead-form select:focus{border-color:var(--gold);background:rgba(255,255,255,0.15)}
+.lead-form .field-label{color:rgba(255,255,255,0.7)}
+.lead-form select option{background:var(--navy);color:#fff}
+
+/* ── Consent ── */
+.consent-wrap{background:rgba(255,255,255,0.08);border-radius:var(--radius);padding:14px;display:flex;gap:12px;align-items:flex-start}
+.consent-check{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--gold)}
+.consent-text{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5}
+
+/* ── Buttons ── */
+.btn-primary{width:100%;padding:16px;background:var(--gold);border:none;border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;color:var(--navy);cursor:pointer;transition:all 0.2s;letter-spacing:0.2px}
+.btn-primary:hover{background:#D4A93A;transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.btn-nav{display:flex;gap:10px;margin-top:20px}
+.btn-back{flex:0 0 auto;padding:14px 20px;background:transparent;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-secondary);cursor:pointer;transition:all 0.2s}
+.btn-back:hover{border-color:var(--navy);color:var(--navy)}
+.btn-next{flex:1;padding:14px;background:var(--navy);border:none;border-radius:var(--radius);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;color:#fff;cursor:pointer;transition:all 0.2s}
+.btn-next:hover{background:var(--navy-mid)}
+
+/* ── Success ── */
+.success-screen{text-align:center;padding:20px 0}
+.success-icon{width:80px;height:80px;border-radius:50%;background:var(--success-light);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:36px}
+.success-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.success-sub{font-size:15px;color:var(--text-secondary);margin-bottom:24px;line-height:1.6}
+.next-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:24px}
+@media(max-width:560px){.next-steps{grid-template-columns:1fr}}
+.ns-item{border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:left}
+.ns-num{width:28px;height:28px;border-radius:50%;background:var(--gold-light);color:var(--gold-dark);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ns-text{font-size:13px;color:var(--text-secondary);line-height:1.4}
+
+/* ── Share bar ── */
+.share-bar{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;align-items:center}
+.share-btn{padding:10px 18px;border-radius:100px;border:1.5px solid var(--border);font-size:13px;font-weight:500;color:var(--text-secondary);cursor:pointer;background:#fff;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.share-btn:hover{border-color:var(--navy);color:var(--navy)}
+.powered{text-align:center;margin-top:28px;font-size:11px;color:var(--text-muted)}
+.powered strong{color:var(--gold-dark)}
+
+/* ── Region label ── */
+.region-label{font-size:11px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="app-wrap">
+
+  <div class="header">
+    <div class="logo">Pro<span>pelo</span></div>
+    <div class="tagline">Your smart property brief — find your perfect match in minutes</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-steps" id="step-dots"></div>
+    <div class="progress-bar" id="prog-bar" style="width:0%"></div>
+    <div class="progress-label" style="margin-top:10px">Step <strong id="cur-step">1</strong> of <strong>8</strong></div>
+  </div>
+
+  <div id="app-body"></div>
+
+</div>
+
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// CONFIGURATION — Replace these values with your own details
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const CONFIG = {
+  GHL_WEBHOOK:   "https://YOUR_GHL_WEBHOOK_URL_HERE",   // Paste your GHL webhook URL here
+  BUSINESS_NAME: "Propelo",                              // Your business name
+  SPECIALIST:    "one of our property specialists",      // e.g. "Jane from Propelo"
+  PHONE:         "",                                     // Optional: your phone number for confirmation screen
+  EMAIL:         "",                                     // Optional: your email for confirmation screen
+  PRIVACY_URL:   "#",                                    // Link to your privacy policy
+};
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+const state = {
+  step: 0,
+  buyerType: [],
+  budget: 600000,
+  deposit: 20,
+  financeStatus: '',
+  locations: [],
+  propertyTypes: [],
+  bedrooms: '3',
+  bathrooms: '2',
+  features: [],
+  proximity: [],
+  timeframe: '',
+  familyNeeds: [],
+  schoolPref: '',
+  goals: [],
+  yieldTarget: 5,
+  growthHorizon: '',
+  importance: {transport:3,schools:3,infrastructure:2,lifestyle:3,capitalGrowth:4,yield:3},
+  extras: '',
+  callTime: 'Anytime',
+  services: [],
+  name:'', email:'', phone:'', consent:false,
+};
+
+const STEP_LABELS = ['You','Budget','Location','Property','Lifestyle','Goals','Priorities','Your Brief'];
+
+function renderDots(){
+  const c = document.getElementById('step-dots');
+  const bar = document.getElementById('prog-bar');
+  c.innerHTML = '';
+  STEP_LABELS.forEach((l,i)=>{
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i < state.step ? ' done' : i === state.step ? ' active' : '');
+    d.textContent = i < state.step ? '✓' : i+1;
+    d.title = l;
+    c.appendChild(d);
+  });
+  bar.style.width = (state.step / 7 * 100) + '%';
+  document.getElementById('cur-step').textContent = state.step + 1;
+}
+
+function nav(dir){
+  if(dir > 0) state.step = Math.min(7, state.step+1);
+  else state.step = Math.max(0, state.step-1);
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const STEPS = [step1,step2,step3,step4,step5,step6,step7,step8];
+
+function render(){
+  renderDots();
+  const b = document.getElementById('app-body');
+  b.innerHTML = '';
+  STEPS[state.step](b);
+}
+
+/* ── Helpers ── */
+function card(parent){
+  const c = document.createElement('div');
+  c.className = 'card';
+  parent.appendChild(c);
+  return c;
+}
+
+function header(c, num, title, sub){
+  const d = document.createElement('div');
+  d.className = 'step-header';
+  d.innerHTML = `<div class="step-num">Step ${num} of 8 — ${STEP_LABELS[num-1]}</div>
+    <div class="step-title">${title}</div>
+    ${sub ? `<div class="step-sub">${sub}</div>` : ''}`;
+  c.appendChild(d);
+}
+
+function chip(label, arr, onToggle, gold=false){
+  const d = document.createElement('div');
+  const sel = arr.includes(label);
+  d.className = 'chip' + (sel ? (gold ? ' selected-gold' : ' selected') : '');
+  d.textContent = label;
+  d.onclick = () => {
+    if(arr.includes(label)) arr.splice(arr.indexOf(label),1);
+    else arr.push(label);
+    if(onToggle) onToggle(); else render();
+  };
+  return d;
+}
+
+function singleChip(label, getter, setter){
+  const d = document.createElement('div');
+  d.className = 'chip' + (getter() === label ? ' selected' : '');
+  d.textContent = label;
+  d.onclick = () => { setter(label); render(); };
+  return d;
+}
+
+function navBtns(parent, backVisible=true, nextLabel='Next →', nextFn=null){
+  const div = document.createElement('div');
+  div.className = 'btn-nav';
+  if(backVisible){
+    const b = document.createElement('button');
+    b.className = 'btn-back'; b.textContent = '← Back';
+    b.onclick = () => nav(-1);
+    div.appendChild(b);
+  }
+  const n = document.createElement('button');
+  n.className = 'btn-next'; n.textContent = nextLabel;
+  n.onclick = nextFn || (() => nav(1));
+  div.appendChild(n);
+  parent.appendChild(div);
+}
+
+function rangeRow(parent, label, id, min, max, step, val, fmt, onChange){
+  const fg = document.createElement('div');
+  fg.className = 'field-group';
+  fg.innerHTML = `<label class="field-label">${label}</label>
+    <div class="range-wrap">
+      <div class="range-vals">
+        <span>${fmt(min)}</span>
+        <span class="range-val" id="${id}-val">${fmt(val)}</span>
+        <span>${fmt(max)}</span>
+      </div>
+      <input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" value="${val}">
+    </div>`;
+  parent.appendChild(fg);
+  setTimeout(()=>{
+    const r = document.getElementById(`${id}-r`);
+    const v = document.getElementById(`${id}-val`);
+    if(!r) return;
+    updateGrad(r);
+    r.oninput = () => {
+      const nv = onChange(+r.value);
+      if(v) v.textContent = fmt(nv !== undefined ? nv : +r.value);
+      updateGrad(r);
+    };
+  },10);
+}
+
+function updateGrad(el){
+  const pct = ((+el.value - +el.min) / (+el.max - +el.min) * 100).toFixed(1);
+  el.style.background = `linear-gradient(to right,var(--gold) 0%,var(--gold) ${pct}%,var(--border) ${pct}%,var(--border) 100%)`;
+}
+
+function fmtBudget(v){ return v>=5000000?'$5M+':v>=1000000?'$'+(v/1000000).toFixed(2)+'M':'$'+(v/1000).toFixed(0)+'K'; }
+
+/* ── Step 1: Buyer Type ── */
+function step1(p){
+  const c = card(p);
+  header(c,1,"Welcome — let's get to know you","Tell us who you are so we can tailor everything perfectly.");
+  const fg = document.createElement('div');
+  fg.className = 'field-group';
+  const lbl = document.createElement('label');
+  lbl.className = 'field-label'; lbl.textContent = 'What best describes you? (Select all that apply)';
+  fg.appendChild(lbl);
+  const cg = document.createElement('div'); cg.className = 'chip-grid';
+  ['First Home Buyer','Upgrader','Downsizer','Investor','SMSF Buyer','Commercial Buyer','Interstate Relocator','Expat / Overseas Buyer'].forEach(t => cg.appendChild(chip(t, state.buyerType, null, true)));
+  fg.appendChild(cg);
+  c.appendChild(fg);
+  navBtns(c, false);
+}
+
+/* ── Step 2: Budget ── */
+function step2(p){
+  const c = card(p);
+  header(c,2,"What's your budget?","Be honest — this helps us match you to the right opportunities.");
+
+  rangeRow(c,'Maximum purchase price','budget',200000,5000000,25000,state.budget,fmtBudget,(v)=>{state.budget=v;return v;});
+  rangeRow(c,'Deposit available (%)','deposit',5,100,5,state.deposit,(v)=>v+'%',(v)=>{state.deposit=v;return v;});
+
+  const fg = document.createElement('div'); fg.className='field-group';
+  fg.innerHTML=`<label class="field-label">Finance status</label>
+    <select id="fin-sel"><option value="">Select your finance status...</option>
+    <option>Not started yet — I need guidance</option>
+    <option>Pre-approval in progress</option>
+    <option>Pre-approved — ready to buy</option>
+    <option>Cash buyer — no finance needed</option>
+    <option>Using SMSF funds</option>
+    <option>Bridging finance required</option></select>`;
+  c.appendChild(fg);
+  setTimeout(()=>{
+    const s=document.getElementById('fin-sel');
+    if(s){s.value=state.financeStatus;s.onchange=()=>state.financeStatus=s.value;}
+  },10);
+  navBtns(c);
+}
+
+/* ── Step 3: Location ── */
+function step3(p){
+  const c = card(p);
+  header(c,3,"Where do you want to buy?","Select all locations that interest you.");
+
+  const regions = {
+    'Greater Brisbane':['Inner Brisbane (4km)','Northside Brisbane','Southside Brisbane','Bayside (Redlands)','Ipswich Region','Logan Region','Moreton Bay North','Moreton Bay South'],
+    'Gold Coast':['Surfers Paradise / Broadbeach','Burleigh / Currumbin','Robina / Coomera','Tweed Coast (NSW)','Hinterland'],
+    'Sunshine Coast':['Noosa / Noosaville','Maroochydore / Mooloolaba','Caloundra','Buderim / Sippy Downs','Nambour / Hinterland'],
+    'Regional QLD':['Toowoomba','Cairns','Townsville','Rockhampton / Gladstone'],
+    'Interstate':['Sydney','Melbourne','Adelaide','Perth','Darwin','Canberra'],
+    'Open to suggestions':['Show me your top picks'],
+  };
+
+  Object.entries(regions).forEach(([reg, locs])=>{
+    const rl = document.createElement('div'); rl.className='region-label'; rl.textContent=reg;
+    const cg = document.createElement('div'); cg.className='chip-grid'; cg.style.marginBottom='8px';
+    locs.forEach(l => cg.appendChild(chip(l, state.locations)));
+    c.appendChild(rl); c.appendChild(cg);
+  });
+  navBtns(c);
+}
+
+/* ── Step 4: Property ── */
+function step4(p){
+  const c = card(p);
+  header(c,4,"What type of property?","Select everything that suits your lifestyle and goals.");
+
+  const fg1 = document.createElement('div'); fg1.className='field-group';
+  fg1.innerHTML='<label class="field-label">Property type (select all that apply)</label>';
+  const cg1 = document.createElement('div'); cg1.className='chip-grid';
+  ['House','Townhouse','Duplex / Semi-detached','Apartment / Unit','Land & House Package','Off-the-Plan','Acreage / Rural','Villa','Granny Flat','Commercial','Industrial / Warehouse'].forEach(t=>cg1.appendChild(chip(t,state.propertyTypes)));
+  fg1.appendChild(cg1); c.appendChild(fg1);
+
+  const g2 = document.createElement('div'); g2.className='grid-2';
+  const fg2 = document.createElement('div'); fg2.className='field-group';
+  fg2.innerHTML=`<label class="field-label">Minimum bedrooms</label>
+    <select id="bed-s"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>`;
+  const fg3 = document.createElement('div'); fg3.className='field-group';
+  fg3.innerHTML=`<label class="field-label">Minimum bathrooms</label>
+    <select id="bath-s"><option>1</option><option>2</option><option>3</option><option>4+</option></select>`;
+  g2.appendChild(fg2); g2.appendChild(fg3); c.appendChild(g2);
+
+  const fg4 = document.createElement('div'); fg4.className='field-group';
+  fg4.innerHTML='<label class="field-label">Must-have features (select all that apply)</label>';
+  const cg4 = document.createElement('div'); cg4.className='chip-grid';
+  ['Double Garage','Pool','Outdoor Entertainment','Study / Home Office','Solar Panels','Battery Storage','Large Backyard','Ensuite','Air Conditioning','Shed / Workshop','Pet-friendly Yard','Dual Living / Granny Flat','New Build','Subdivision Potential','Development Site'].forEach(f=>cg4.appendChild(chip(f,state.features)));
+  fg4.appendChild(cg4); c.appendChild(fg4);
+
+  setTimeout(()=>{
+    const bs=document.getElementById('bed-s');
+    const bts=document.getElementById('bath-s');
+    if(bs){bs.value=state.bedrooms;bs.onchange=()=>state.bedrooms=bs.value;}
+    if(bts){bts.value=state.bathrooms;bts.onchange=()=>state.bathrooms=bts.value;}
+  },10);
+  navBtns(c);
+}
+
+/* ── Step 5: Lifestyle ── */
+function step5(p){
+  const c = card(p);
+  header(c,5,"Lifestyle & family needs","Help us find a suburb that fits your life, not just your budget.");
+
+  const fg1 = document.createElement('div'); fg1.className='field-group';
+  fg1.innerHTML='<label class="field-label">Household type</label>';
+  const cg1 = document.createElement('div'); cg1.className='chip-grid';
+  ['Single professional','Couple — no kids','Young family (0–5)','Growing family (school age)','Teens at home','Multi-generational household','Empty nesters','Retirees / Downsizers','FIFO / Remote worker','Pet owners'].forEach(f=>cg1.appendChild(chip(f,state.familyNeeds,null,true)));
+  fg1.appendChild(cg1); c.appendChild(fg1);
+
+  const fg2 = document.createElement('div'); fg2.className='field-group';
+  fg2.innerHTML=`<label class="field-label">School preference</label>
+    <select id="sch-s">
+      <option value="">No preference / Not applicable</option>
+      <option>Top-ranked state / public schools</option>
+      <option>Private / Independent schools</option>
+      <option>Catholic schools</option>
+      <option>Special needs / Learning support schools</option>
+      <option>Montessori / Alternative education</option>
+    </select>`;
+  c.appendChild(fg2);
+
+  const fg3 = document.createElement('div'); fg3.className='field-group';
+  fg3.innerHTML='<label class="field-label">Important nearby amenities</label>';
+  const cg3 = document.createElement('div'); cg3.className='chip-grid';
+  ['Train station','Bus routes','CBD / City access','Airport','Beach / Waterfront','Shopping centre','Boutique dining','Parks & reserves','Hospitals / Medical','University / TAFE','Childcare / Kindy','Sports & recreation','Industrial employment hub','Major road access'].forEach(px=>cg3.appendChild(chip(px,state.proximity)));
+  fg3.appendChild(cg3); c.appendChild(fg3);
+
+  const fg4 = document.createElement('div'); fg4.className='field-group';
+  fg4.innerHTML='<label class="field-label">When are you looking to buy?</label>';
+  const cg4 = document.createElement('div'); cg4.className='chip-grid';
+  ['ASAP — within 30 days','1–3 months','3–6 months','6–12 months','12+ months — just researching'].forEach(t=>cg4.appendChild(singleChip(t,()=>state.timeframe,(v)=>state.timeframe=v)));
+  fg4.appendChild(cg4); c.appendChild(fg4);
+
+  setTimeout(()=>{
+    const s=document.getElementById('sch-s');
+    if(s){s.value=state.schoolPref;s.onchange=()=>state.schoolPref=s.value;}
+  },10);
+  navBtns(c);
+}
+
+/* ── Step 6: Goals ── */
+function step6(p){
+  const c = card(p);
+  header(c,6,"What are your goals?","Your strategy shapes everything — let's nail it down.");
+
+  const fg1 = document.createElement('div'); fg1.className='field-group';
+  fg1.innerHTML='<label class="field-label">Primary purchase goals (select all that apply)</label>';
+  const cg1 = document.createElement('div'); cg1.className='chip-grid';
+  ['Forever home (owner-occupier)','Stepping stone to upgrade later','Positive cashflow rental','Capital growth focus','Short-term Airbnb / holiday rental','Commercial yield','SMSF / retirement strategy','Development / subdivision','Renovation & flip','Portfolio diversification','Dual income property'].forEach(g=>cg1.appendChild(chip(g,state.goals,null,true)));
+  fg1.appendChild(cg1); c.appendChild(fg1);
+
+  const isInvestor = state.goals.some(g=>['cashflow','rental','yield','airbnb','smsf','commercial','development','portfolio','dual'].some(k=>g.toLowerCase().includes(k)));
+  if(isInvestor){
+    rangeRow(c,'Target gross rental yield','yield',3,12,0.5,state.yieldTarget,(v)=>v+'%',(v)=>{state.yieldTarget=v;return v;});
+  }
+
+  const fg2 = document.createElement('div'); fg2.className='field-group';
+  fg2.innerHTML=`<label class="field-label">Capital growth holding horizon</label>
+    <select id="cg-sel">
+      <option value="">Select your holding period...</option>
+      <option>Short term (1–3 years)</option>
+      <option>Medium term (3–7 years)</option>
+      <option>Long term (7–15 years)</option>
+      <option>Set and forget (15+ years)</option>
+      <option>Not sure yet</option>
+    </select>`;
+  c.appendChild(fg2);
+
+  setTimeout(()=>{
+    const s=document.getElementById('cg-sel');
+    if(s){s.value=state.growthHorizon;s.onchange=()=>state.growthHorizon=s.value;}
+  },10);
+  navBtns(c);
+}
+
+/* ── Step 7: Priorities ── */
+function step7(p){
+  const c = card(p);
+  header(c,7,"What matters most to you?","Rate each factor — this powers our matching algorithm.");
+
+  const factors = [
+    {key:'transport',label:'Transport & Connectivity',hint:'Train, bus, highway access'},
+    {key:'schools',label:'School Quality & Proximity',hint:'State and private school ratings'},
+    {key:'infrastructure',label:'Infrastructure Pipeline',hint:'New roads, rail, hospitals, precincts'},
+    {key:'lifestyle',label:'Lifestyle & Amenity',hint:'Dining, parks, beaches, sport'},
+    {key:'capitalGrowth',label:'Capital Growth Potential',hint:'Suburb price growth trajectory'},
+    {key:'yield',label:'Rental Yield',hint:'Weekly rent vs purchase price'},
+  ];
+
+  const matrixWrap = document.createElement('div');
+  factors.forEach(f=>{
+    const row = document.createElement('div');
+    row.className = 'importance-row';
+    const lbl = document.createElement('div'); lbl.className='imp-label';
+    lbl.innerHTML = `<strong style="font-weight:500">${f.label}</strong><br><span style="font-size:12px;color:var(--text-muted)">${f.hint}</span>`;
+    const stars = document.createElement('div'); stars.className='imp-stars';
+    for(let i=1;i<=5;i++){
+      const s = document.createElement('div');
+      s.className = 'imp-star' + (state.importance[f.key]>=i?' lit':'');
+      s.textContent = '★';
+      s.title = ['Not important','Slightly important','Moderately important','Very important','Essential'][i-1];
+      s.onclick=(()=>{const v=i;const k=f.key;return()=>{state.importance[k]=v;render();};})();
+      stars.appendChild(s);
+    }
+    row.appendChild(lbl); row.appendChild(stars);
+    matrixWrap.appendChild(row);
+  });
+  c.appendChild(matrixWrap);
+
+  const fg = document.createElement('div'); fg.className='field-group'; fg.style.marginTop='20px';
+  fg.innerHTML=`<label class="field-label">Anything else we should know?</label>
+    <textarea id="extras-ta" placeholder="E.g. We need a granny flat for a family member, we run a home-based business, we want to stay within 10 mins of a specific school, we're open to interstate deals...">${state.extras||''}</textarea>`;
+  c.appendChild(fg);
+  setTimeout(()=>{const t=document.getElementById('extras-ta');if(t)t.oninput=()=>state.extras=t.value;},10);
+
+  navBtns(c, true, 'See My Property Score →');
+}
+
+/* ── Step 8: Score + Lead Capture ── */
+function calcScore(){
+  let s=0, max=0;
+  if(state.buyerType.length){s+=10;}max+=10;
+  if(state.budget>200000){s+=8;}if(state.deposit>=10){s+=4;}if(state.financeStatus){s+=3;}max+=15;
+  if(state.locations.length>0){s+=Math.min(state.locations.length*2,8);}max+=8;
+  if(state.propertyTypes.length>0){s+=6;}if(state.features.length>0){s+=Math.min(state.features.length,4);}max+=10;
+  if(state.timeframe){s+=5;}if(state.familyNeeds.length){s+=3;}if(state.schoolPref){s+=2;}if(state.proximity.length){s+=Math.min(state.proximity.length,5);}max+=15;
+  if(state.goals.length>0){s+=10;}if(state.growthHorizon){s+=3;}max+=13;
+  const imp=Object.values(state.importance).reduce((a,b)=>a+b,0);
+  s+=Math.round(imp/30*9); max+=9;
+  return Math.min(Math.round(s/max*100),100);
+}
+
+function scoreTag(s){
+  if(s>=80) return '🏆 Exceptional match profile';
+  if(s>=65) return '⭐ Strong match profile';
+  if(s>=50) return '✓ Good match profile';
+  return '→ Adding more detail improves your matches';
+}
+
+function step8(p){
+  const score = calcScore();
+
+  // Score card
+  const sw = document.createElement('div'); sw.className='score-wrap';
+  sw.innerHTML=`
+    <div class="score-label">Your property match score</div>
+    <div class="score-num">${score}</div>
+    <div class="score-tag">${scoreTag(score)}</div>
+    <div class="score-bars">
+      <div class="score-bar-item"><div class="sbi-label">Transport</div><div class="sbi-bar"><div class="sbi-fill" style="width:${state.importance.transport/5*100}%"></div></div><div class="sbi-val">${state.importance.transport}/5</div></div>
+      <div class="score-bar-item"><div class="sbi-label">Schools</div><div class="sbi-bar"><div class="sbi-fill" style="width:${state.importance.schools/5*100}%"></div></div><div class="sbi-val">${state.importance.schools}/5</div></div>
+      <div class="score-bar-item"><div class="sbi-label">Capital Growth</div><div class="sbi-bar"><div class="sbi-fill" style="width:${state.importance.capitalGrowth/5*100}%"></div></div><div class="sbi-val">${state.importance.capitalGrowth}/5</div></div>
+      <div class="score-bar-item"><div class="sbi-label">Yield</div><div class="sbi-bar"><div class="sbi-fill" style="width:${state.importance.yield/5*100}%"></div></div><div class="sbi-val">${state.importance.yield}/5</div></div>
+    </div>`;
+  p.appendChild(sw);
+
+  // Insights
+  const ig = document.createElement('div'); ig.className='insights-grid';
+  const ins = [
+    {icon:'🏠',title:'Property match',text:state.propertyTypes.length?state.propertyTypes.slice(0,2).join(' or ')+(state.propertyTypes.length>2?` +${state.propertyTypes.length-2} more`:''):'Complete your brief for insights'},
+    {icon:'📍',title:'Top location',text:state.locations.length?state.locations.slice(0,2).join(', ')+(state.locations.length>2?` +${state.locations.length-2} more`:''):'Add preferred locations in step 3'},
+    {icon:'💰',title:'Budget & deposit',text:fmtBudget(state.budget)+' with '+state.deposit+'% deposit'+(state.financeStatus?' — '+state.financeStatus:'')},
+    {icon:'🎯',title:'Primary goal',text:state.goals.length?state.goals[0]:'Select your goals in step 6'},
+  ];
+  ins.forEach(i=>{ ig.innerHTML+=`<div class="insight-card"><div class="ic-icon">${i.icon}</div><div class="ic-title">${i.title}</div><div class="ic-text">${i.text}</div></div>`; });
+  p.appendChild(ig);
+
+  // Lead form
+  const lf = document.createElement('div'); lf.className='lead-form';
+  lf.innerHTML=`
+    <div class="step-header">
+      <div class="step-num">Almost there!</div>
+      <div class="step-title">Get your personalised property report</div>
+      <div class="step-sub">${CONFIG.SPECIALIST} will review your brief and reach out with matched properties, suburb reports and finance options — no obligation.</div>
+    </div>
+    <div class="grid-2">
+      <div class="field-group"><label class="field-label">Full name *</label><input type="text" id="ld-name" placeholder="Jane Smith" value="${state.name}" autocomplete="name"></div>
+      <div class="field-group"><label class="field-label">Email address *</label><input type="email" id="ld-email" placeholder="jane@email.com" value="${state.email}" autocomplete="email"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field-group"><label class="field-label">Mobile number *</label><input type="tel" id="ld-phone" placeholder="04xx xxx xxx" value="${state.phone}" autocomplete="tel"></div>
+      <div class="field-group"><label class="field-label">Best time to call</label>
+        <select id="ld-time">
+          <option>Anytime</option><option>Morning (8am–12pm)</option>
+          <option>Afternoon (12pm–5pm)</option><option>Evening (5pm–7pm)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group"><label class="field-label">I'd also like help with</label>
+      <div class="chip-grid" id="svc-chips" style="gap:6px"></div>
+    </div>
+    <div class="consent-wrap">
+      <input type="checkbox" class="consent-check" id="consent-cb">
+      <div class="consent-text">I agree to be contacted by a ${CONFIG.BUSINESS_NAME} property and finance specialist regarding my brief. My information is handled in accordance with the Privacy Act 1988. I can opt out at any time. <a href="${CONFIG.PRIVACY_URL}" style="color:rgba(255,255,255,0.5)">Privacy Policy</a></div>
+    </div>
+    <button class="btn-primary" id="submit-btn" style="margin-top:16px" disabled>Send My Brief &amp; Get Matched →</button>
+    <p style="text-align:center;font-size:11px;color:rgba(255,255,255,0.3);margin-top:10px">🔒 Your details are secure and never shared with third parties</p>`;
+  p.appendChild(lf);
+
+  // Service chips
+  const sg = lf.querySelector('#svc-chips');
+  ['Mortgage Pre-Approval','First Home Buyer Grants','Investment Strategy Session','Buyer\'s Agent Search','SMSF Property Advice','Refinance Review','Bridging Finance','Commercial Finance'].forEach(s=>{
+    const d=document.createElement('div');
+    d.style.cssText='padding:8px 14px;border-radius:100px;border:1.5px solid rgba(255,255,255,0.2);font-size:12px;color:rgba(255,255,255,0.65);cursor:pointer;transition:all 0.2s;white-space:nowrap;font-family:inherit';
+    d.textContent=s;
+    let sel=state.services.includes(s);
+    if(sel){d.style.background='rgba(201,168,76,0.3)';d.style.borderColor='var(--gold)';d.style.color='#F5E6C0';}
+    d.onclick=()=>{
+      sel=!sel;
+      if(sel)state.services.push(s);else state.services.splice(state.services.indexOf(s),1);
+      d.style.background=sel?'rgba(201,168,76,0.3)':'';
+      d.style.borderColor=sel?'var(--gold)':'rgba(255,255,255,0.2)';
+      d.style.color=sel?'#F5E6C0':'rgba(255,255,255,0.65)';
+    };
+    sg.appendChild(d);
+  });
+
+  const ni=lf.querySelector('#ld-name'),ei=lf.querySelector('#ld-email'),pi=lf.querySelector('#ld-phone'),cb=lf.querySelector('#consent-cb'),btn=lf.querySelector('#submit-btn'),ti=lf.querySelector('#ld-time');
+  ti.value=state.callTime;
+  function chk(){
+    state.name=ni.value;state.email=ei.value;state.phone=pi.value;state.consent=cb.checked;state.callTime=ti.value;
+    btn.disabled=!(ni.value.trim()&&ei.value.includes('@')&&pi.value.trim()&&cb.checked);
+  }
+  [ni,ei,pi,ti].forEach(el=>el.addEventListener('input',chk));
+  cb.addEventListener('change',chk);
+  btn.onclick=()=>submitLead(p,btn);
+
+  // Back + share
+  const bv=document.createElement('div');bv.className='btn-nav';
+  const bb=document.createElement('button');bb.className='btn-back';bb.textContent='← Back';bb.onclick=()=>nav(-1);bv.appendChild(bb);
+  p.appendChild(bv);
+
+  const shareBar=document.createElement('div');shareBar.className='share-bar';shareBar.style.marginTop='24px';
+  shareBar.innerHTML=`<span style="font-size:13px;color:var(--text-muted)">Know someone searching?</span>
+    <button class="share-btn" onclick="copyLink(this)">🔗 Copy Link</button>
+    <button class="share-btn" onclick="shareWA()">💬 WhatsApp</button>
+    <button class="share-btn" onclick="shareFB()">👍 Facebook</button>`;
+  p.appendChild(shareBar);
+
+  const pow=document.createElement('div');pow.className='powered';pow.innerHTML=`Powered by <strong>${CONFIG.BUSINESS_NAME}</strong> — Smart Property Matching`;
+  p.appendChild(pow);
+}
+
+async function submitLead(p, btn){
+  btn.textContent='Sending your brief...';
+  btn.disabled=true;
+
+  const payload = {
+    contact:{
+      firstName: state.name.split(' ')[0]||'',
+      lastName:  state.name.split(' ').slice(1).join(' ')||'',
+      email:     state.email,
+      phone:     state.phone,
+    },
+    customFields:{
+      buyer_type:              state.buyerType.join(', '),
+      budget:                  state.budget,
+      budget_formatted:        fmtBudget(state.budget),
+      deposit_pct:             state.deposit,
+      finance_status:          state.financeStatus,
+      preferred_locations:     state.locations.join(', '),
+      property_types:          state.propertyTypes.join(', '),
+      min_bedrooms:            state.bedrooms,
+      min_bathrooms:           state.bathrooms,
+      must_have_features:      state.features.join(', '),
+      proximity_needs:         state.proximity.join(', '),
+      timeframe:               state.timeframe,
+      household_type:          state.familyNeeds.join(', '),
+      school_preference:       state.schoolPref,
+      purchase_goals:          state.goals.join(', '),
+      yield_target_pct:        state.yieldTarget,
+      capital_growth_horizon:  state.growthHorizon,
+      best_time_to_call:       state.callTime,
+      services_interested_in:  state.services.join(', '),
+      match_score:             calcScore(),
+      priority_transport:      state.importance.transport,
+      priority_schools:        state.importance.schools,
+      priority_infrastructure: state.importance.infrastructure,
+      priority_lifestyle:      state.importance.lifestyle,
+      priority_capital_growth: state.importance.capitalGrowth,
+      priority_yield:          state.importance.yield,
+      additional_notes:        state.extras,
+      lead_source:             'Propelo Property Brief App',
+      submission_date:         new Date().toISOString(),
+    },
+    tags:[
+      'propelo-lead',
+      'property-brief',
+      ...state.buyerType.map(t=>'buyer-'+t.toLowerCase().replace(/[\s\/]+/g,'-').slice(0,25)),
+      ...state.goals.slice(0,3).map(g=>'goal-'+g.toLowerCase().replace(/[\s\/,]+/g,'-').slice(0,25)),
+      state.timeframe ? 'timeline-'+state.timeframe.toLowerCase().replace(/\s+/g,'-').slice(0,20) : null,
+    ].filter(Boolean)
+  };
+
+  try {
+    if(CONFIG.GHL_WEBHOOK && CONFIG.GHL_WEBHOOK !== "https://YOUR_GHL_WEBHOOK_URL_HERE"){
+      await fetch(CONFIG.GHL_WEBHOOK,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload),
+        mode:'no-cors'
+      });
+    } else {
+      console.log('📋 Propelo Lead Payload:', JSON.stringify(payload,null,2));
+    }
+  } catch(e){ console.warn('Webhook error:',e); }
+
+  showSuccess(p);
+}
+
+function showSuccess(p){
+  p.innerHTML='';
+  const c=card(p);
+  const score=calcScore();
+  c.innerHTML=`
+    <div class="success-screen">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Your brief is in, ${state.name.split(' ')[0]||'there'}!</div>
+      <div class="success-sub">
+        Your property match score is <strong style="color:var(--gold-dark)">${score}/100</strong>.<br>
+        ${CONFIG.SPECIALIST} will be in touch within 24 hours with matched listings, suburb analysis and finance options tailored to you.
+        ${CONFIG.PHONE?`<br><br>Or call us now: <strong>${CONFIG.PHONE}</strong>`:''}
+      </div>
+      <div class="next-steps">
+        <div class="ns-item"><div class="ns-num">1</div><div class="ns-text">Our specialist reviews your Propelo brief in detail</div></div>
+        <div class="ns-item"><div class="ns-num">2</div><div class="ns-text">Matched properties &amp; suburb reports sent directly to you</div></div>
+        <div class="ns-item"><div class="ns-num">3</div><div class="ns-text">Personalised finance strategy prepared for your budget</div></div>
+      </div>
+      <div class="share-bar" style="margin-top:28px">
+        <span style="font-size:13px;color:var(--text-muted)">Know someone searching?</span>
+        <button class="share-btn" onclick="copyLink(this)">🔗 Share Propelo</button>
+        <button class="share-btn" onclick="shareWA()">💬 WhatsApp</button>
+        <button class="share-btn" onclick="shareFB()">👍 Facebook</button>
+      </div>
+      <div class="powered" style="margin-top:24px">Powered by <strong>${CONFIG.BUSINESS_NAME}</strong> — Smart Property Matching</div>
+    </div>`;
+}
+
+/* ── Share helpers ── */
+function copyLink(btn){
+  const url=window.location.href;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(url).then(()=>{if(btn){btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='🔗 Copy Link',2500);}});
+  } else {
+    const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);
+    if(btn){btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='🔗 Copy Link',2500);}
+  }
+}
+function shareWA(){window.open(`https://wa.me/?text=I+just+built+my+property+brief+on+Propelo+%E2%80%94+try+it:+${encodeURIComponent(window.location.href)}`,'_blank')}
+function shareFB(){window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`,'_blank')}
+
+/* ── Boot ── */
+render();
+</script>
+</body>
+</html>

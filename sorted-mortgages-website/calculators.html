@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mortgage Calculators | Sorted Mortgages — Gold Coast Mortgage Broker</title>
+<meta name="description" content="Free mortgage calculators — borrowing power, stamp duty QLD NSW, refinance savings, repayment calculator. Gold Coast mortgage broker Sorted Mortgages.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Sorted Mortgages",
+  "description": "Gold Coast mortgage broker — Karina Roebeck, 25+ years experience",
+  "url": "https://sortedmortgages.com.au",
+  "telephone": "+61-7-5555-0000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Sanctuary Cove",
+    "addressLocality": "Hope Island",
+    "addressRegion": "QLD",
+    "postalCode": "4212",
+    "addressCountry": "AU"
+  },
+  "geo": {"@type": "GeoCoordinates", "latitude": -27.866, "longitude": 153.373},
+  "openingHours": "Mo-Fr 08:00-18:00",
+  "priceRange": "$0 broker fee"
+}
+</script>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Sorted <span>Mortgages</span></a>
+  <nav>
+    <a href="first-home-buyers.html">Home Loans</a>
+    <a href="refinancing.html">Refinance</a>
+    <a href="investment-loans.html">Invest</a>
+    <a href="calculators.html">Calculators</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
+    <a href="index.html#book" class="btn-nav">Book a Call</a>
+  </nav>
+</header>
+
+
+<div class="trust-bar">
+  <div class="marquee-track">
+    <div class="ti"><div class="ti-icon">✅</div> ACL 389328 — Licensed Broker</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">⭐</div> 5-Star Google Reviews</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🏆</div> 25+ Years Gold Coast Experience</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🔒</div> ASIC Credit Rep 483427</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🏡</div> Sanctuary Cove Specialists</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">💬</div> Free Consultation — No Obligation</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">✅</div> ACL 389328 — Licensed Broker</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">⭐</div> 5-Star Google Reviews</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🏆</div> 25+ Years Gold Coast Experience</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🔒</div> ASIC Credit Rep 483427</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🏡</div> Sanctuary Cove Specialists</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">💬</div> Free Consultation — No Obligation</div>
+    <div class="ti-sep"></div>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="hero-grid-bg"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="bc-sep">›</span><span>Calculators</span></div>
+    <div class="page-title">Mortgage <span class="accent">Calculators</span></div>
+    <p class="page-sub">Free, instant estimates. No personal details required to get started — just run the numbers and see where you stand.</p>
+  </div>
+</section>
+
+<!-- BORROWING POWER -->
+<section id="borrowing" style="background:var(--navy)">
+  <div class="wrap">
+    <div class="fade-up" style="margin-bottom:2.5rem">
+      <p class="eyebrow">Calculator 1 of 5</p>
+      <h2 class="s-title">Borrowing Power Calculator</h2>
+      <p class="s-sub">See how much you could borrow based on your income, expenses, and dependants.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:2rem" class="fade-up">
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Annual Income (Before Tax)</label>
+          <input type="range" id="income" min="40000" max="300000" step="5000" value="95000" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>$40k</span><span id="income-val" style="color:var(--gold-light);font-weight:600">$95,000</span><span>$300k</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Monthly Living Expenses</label>
+          <input type="range" id="expenses" min="1000" max="10000" step="200" value="3000" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>$1,000</span><span id="exp-val" style="color:var(--gold-light);font-weight:600">$3,000</span><span>$10,000</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Dependants</label>
+          <div style="display:flex;gap:.6rem">
+            <button onclick="setDep(0)" id="dep0" style="flex:1;padding:.5rem;border-radius:6px;border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.15);color:var(--gold-light);cursor:pointer;font-family:var(--font-b);font-weight:600">0</button>
+            <button onclick="setDep(1)" id="dep1" style="flex:1;padding:.5rem;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--font-b)">1</button>
+            <button onclick="setDep(2)" id="dep2" style="flex:1;padding:.5rem;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--font-b)">2</button>
+            <button onclick="setDep(3)" id="dep3" style="flex:1;padding:.5rem;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--font-b)">3+</button>
+          </div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Interest Rate</label>
+          <input type="range" id="rate" min="3" max="8" step="0.1" value="5.5" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>3%</span><span id="rate-val" style="color:var(--gold-light);font-weight:600">5.50%</span><span>8%</span></div>
+        </div>
+        <button onclick="calcBorrowing()" class="btn-gold" style="width:100%;justify-content:center">Calculate Borrowing Power</button>
+      </div>
+      <div id="borrow-result" style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.25);border-radius:18px;padding:2rem;text-align:center" class="fade-up">
+        <div style="font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem">Estimated Borrowing Power</div>
+        <div id="borrow-amount" style="font-family:var(--font-d);font-size:3rem;font-weight:700;color:var(--gold-light);line-height:1;margin-bottom:.5rem">$648,000</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:2rem">Indicative estimate · Subject to full credit assessment</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem">
+          <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:1rem;text-align:center">
+            <div id="monthly-rep" style="font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:var(--white)">$3,680</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">Est. Monthly Repayment</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:1rem;text-align:center">
+            <div id="deposit-20" style="font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:var(--white)">$162k</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">20% Deposit Required</div>
+          </div>
+        </div>
+        <a href="index.html#book" class="btn-gold" style="width:100%;justify-content:center">📅 Get Exact Numbers from Karina</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAMP DUTY -->
+<section id="stamp-duty" style="background:var(--navy-mid)">
+  <div class="wrap">
+    <div class="fade-up" style="margin-bottom:2.5rem">
+      <p class="eyebrow">Calculator 2 of 5</p>
+      <h2 class="s-title">Stamp Duty Calculator</h2>
+      <p class="s-sub">Calculate stamp duty for QLD and NSW including first home buyer concessions.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:2rem" class="fade-up">
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">State</label>
+          <div style="display:flex;gap:.6rem">
+            <button onclick="setState('QLD')" id="sQLD" style="flex:1;padding:.6rem;border-radius:6px;border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.15);color:var(--gold-light);cursor:pointer;font-family:var(--font-b);font-weight:600">QLD</button>
+            <button onclick="setState('NSW')" id="sNSW" style="flex:1;padding:.6rem;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--font-b)">NSW</button>
+          </div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Property Value</label>
+          <input type="range" id="sd-price" min="200000" max="2000000" step="10000" value="700000" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>$200k</span><span id="sd-price-val" style="color:var(--gold-light);font-weight:600">$700,000</span><span>$2M</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Buyer Type</label>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <label style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted);cursor:pointer"><input type="radio" name="buyer" value="fhb" checked style="accent-color:var(--gold)"> First Home Buyer</label>
+            <label style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted);cursor:pointer"><input type="radio" name="buyer" value="oo" style="accent-color:var(--gold)"> Owner Occupier (not first home)</label>
+            <label style="display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted);cursor:pointer"><input type="radio" name="buyer" value="inv" style="accent-color:var(--gold)"> Investor</label>
+          </div>
+        </div>
+        <button onclick="calcStampDuty()" class="btn-gold" style="width:100%;justify-content:center">Calculate Stamp Duty</button>
+      </div>
+      <div id="sd-result" style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.25);border-radius:18px;padding:2rem;text-align:center" class="fade-up">
+        <div style="font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem">Stamp Duty Payable</div>
+        <div id="sd-amount" style="font-family:var(--font-d);font-size:3rem;font-weight:700;color:var(--gold-light);line-height:1;margin-bottom:.5rem">$18,525</div>
+        <div id="sd-note" style="font-size:.82rem;color:var(--muted);margin-bottom:2rem">QLD — First Home Buyer estimate</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem">
+          <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:1rem">
+            <div id="sd-saving" style="font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:var(--gold-light)">$8,750</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">FHB Concession Saving</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:1rem">
+            <div id="sd-total-needed" style="font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:var(--white)">$158,525</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">Total Upfront Costs Est.</div>
+          </div>
+        </div>
+        <a href="index.html#book" class="btn-gold" style="width:100%;justify-content:center">📅 Confirm with Karina</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFINANCE SAVINGS -->
+<section id="refinance" style="background:var(--navy)">
+  <div class="wrap">
+    <div class="fade-up" style="margin-bottom:2.5rem">
+      <p class="eyebrow">Calculator 3 of 5</p>
+      <h2 class="s-title">Refinance Savings Calculator</h2>
+      <p class="s-sub">See exactly how much you could save each month by switching to a lower rate.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:2rem" class="fade-up">
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Current Loan Balance</label>
+          <input type="range" id="loan-bal" min="100000" max="1500000" step="10000" value="500000" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>$100k</span><span id="bal-val" style="color:var(--gold-light);font-weight:600">$500,000</span><span>$1.5M</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Current Interest Rate</label>
+          <input type="range" id="curr-rate" min="3.5" max="9" step="0.1" value="6.5" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>3.5%</span><span id="curr-rate-val" style="color:var(--gold-light);font-weight:600">6.50%</span><span>9%</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">New Interest Rate</label>
+          <input type="range" id="new-rate" min="3.5" max="9" step="0.1" value="5.5" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>3.5%</span><span id="new-rate-val" style="color:var(--gold-light);font-weight:600">5.50%</span><span>9%</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Years Remaining</label>
+          <input type="range" id="yrs-rem" min="5" max="30" step="1" value="20" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>5</span><span id="yrs-val" style="color:var(--gold-light);font-weight:600">20 years</span><span>30</span></div>
+        </div>
+        <button onclick="calcRefi()" class="btn-gold" style="width:100%;justify-content:center">Calculate My Savings</button>
+      </div>
+      <div id="refi-result" style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.25);border-radius:18px;padding:2rem;text-align:center" class="fade-up">
+        <div style="font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem">Monthly Savings</div>
+        <div id="refi-monthly" style="font-family:var(--font-d);font-size:3rem;font-weight:700;color:var(--gold-light);line-height:1;margin-bottom:.5rem">$487</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:2rem">Per month in your pocket</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem">
+          <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:1rem">
+            <div id="refi-annual" style="font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:var(--white)">$5,844</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">Annual Saving</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:1rem">
+            <div id="refi-total" style="font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:var(--gold-light)">$116,880</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">Total Saving Over Term</div>
+          </div>
+        </div>
+        <a href="refinancing.html" class="btn-gold" style="width:100%;justify-content:center">📅 Start My Refinance</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPAYMENT -->
+<section id="repayment" style="background:var(--navy-mid)">
+  <div class="wrap">
+    <div class="fade-up" style="margin-bottom:2.5rem">
+      <p class="eyebrow">Calculator 4 of 5</p>
+      <h2 class="s-title">Repayment Calculator</h2>
+      <p class="s-sub">Compare monthly repayments across different loan amounts, terms, and rate types.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+      <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:2rem" class="fade-up">
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Loan Amount</label>
+          <input type="range" id="rep-amount" min="100000" max="2000000" step="10000" value="600000" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>$100k</span><span id="rep-amt-val" style="color:var(--gold-light);font-weight:600">$600,000</span><span>$2M</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Interest Rate</label>
+          <input type="range" id="rep-rate" min="3" max="9" step="0.1" value="5.5" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>3%</span><span id="rep-rate-val" style="color:var(--gold-light);font-weight:600">5.50%</span><span>9%</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Loan Term</label>
+          <input type="range" id="rep-term" min="5" max="30" step="1" value="25" style="width:100%;accent-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:.3rem"><span>5 yrs</span><span id="rep-term-val" style="color:var(--gold-light);font-weight:600">25 years</span><span>30 yrs</span></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <label style="display:block;font-size:.78rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Repayment Type</label>
+          <div style="display:flex;gap:.6rem">
+            <button onclick="setRepType('pi')" id="rPI" style="flex:1;padding:.55rem;border-radius:6px;border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.15);color:var(--gold-light);cursor:pointer;font-family:var(--font-b);font-size:.82rem;font-weight:600">P&amp;I</button>
+            <button onclick="setRepType('io')" id="rIO" style="flex:1;padding:.55rem;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--font-b);font-size:.82rem">Interest Only</button>
+          </div>
+        </div>
+        <button onclick="calcRepayment()" class="btn-gold" style="width:100%;justify-content:center">Calculate Repayments</button>
+      </div>
+      <div id="rep-result" style="background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.25);border-radius:18px;padding:2rem;text-align:center" class="fade-up">
+        <div style="font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem">Monthly Repayment</div>
+        <div id="rep-monthly" style="font-family:var(--font-d);font-size:3rem;font-weight:700;color:var(--gold-light);line-height:1;margin-bottom:.5rem">$3,673</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:2rem">Principal &amp; Interest · 25 year term</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem">
+          <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:1rem">
+            <div id="rep-weekly" style="font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:var(--white)">$847</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">Weekly Equivalent</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:1rem">
+            <div id="rep-total-interest" style="font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:var(--gold-light)">$502,000</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.2rem">Total Interest Paid</div>
+          </div>
+        </div>
+        <a href="index.html#book" class="btn-gold" style="width:100%;justify-content:center">📅 Get Personalised Rates</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH CHECK QUIZ -->
+<section id="health" style="background:var(--navy)">
+  <div class="wrap">
+    <div class="fade-up" style="margin-bottom:2.5rem">
+      <p class="eyebrow">Calculator 5 of 5</p>
+      <h2 class="s-title">Mortgage Health Check</h2>
+      <p class="s-sub">5 quick questions. Find out if your loan is still working for you — and what to do if it isn't.</p>
+    </div>
+    <div style="max-width:700px;margin:0 auto">
+      <div id="quiz-container" style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:18px;padding:2.5rem" class="fade-up">
+        <div id="q1">
+          <div style="font-size:.72rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem">Question 1 of 5</div>
+          <div style="font-family:var(--font-d);font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:1.5rem">When did you last review your home loan rate?</div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <button onclick="qNext(1,0)" class="q-opt">In the last 12 months</button>
+            <button onclick="qNext(1,1)" class="q-opt">1–2 years ago</button>
+            <button onclick="qNext(1,2)" class="q-opt">Over 2 years ago</button>
+            <button onclick="qNext(1,3)" class="q-opt">Never reviewed it</button>
+          </div>
+        </div>
+        <div id="q2" style="display:none">
+          <div style="font-size:.72rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem">Question 2 of 5</div>
+          <div style="font-family:var(--font-d);font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:1.5rem">Does your loan currently have an offset account?</div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <button onclick="qNext(2,0)" class="q-opt">Yes, and I use it actively</button>
+            <button onclick="qNext(2,0)" class="q-opt">Yes, but it's mostly empty</button>
+            <button onclick="qNext(2,1)" class="q-opt">No, I don't have one</button>
+            <button onclick="qNext(2,2)" class="q-opt">I'm not sure</button>
+          </div>
+        </div>
+        <div id="q3" style="display:none">
+          <div style="font-size:.72rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem">Question 3 of 5</div>
+          <div style="font-family:var(--font-d);font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:1.5rem">What is your current interest rate approximately?</div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <button onclick="qNext(3,0)" class="q-opt">Under 5.5%</button>
+            <button onclick="qNext(3,1)" class="q-opt">5.5% – 6.5%</button>
+            <button onclick="qNext(3,2)" class="q-opt">Over 6.5%</button>
+            <button onclick="qNext(3,3)" class="q-opt">I don't know my rate</button>
+          </div>
+        </div>
+        <div id="q4" style="display:none">
+          <div style="font-size:.72rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem">Question 4 of 5</div>
+          <div style="font-family:var(--font-d);font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:1.5rem">Has your financial situation changed significantly since you got your loan?</div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <button onclick="qNext(4,0)" class="q-opt">Yes — income increased</button>
+            <button onclick="qNext(4,1)" class="q-opt">Yes — major life event (marriage, kids, divorce)</button>
+            <button onclick="qNext(4,0)" class="q-opt">No — similar situation</button>
+            <button onclick="qNext(4,2)" class="q-opt">Yes — income decreased</button>
+          </div>
+        </div>
+        <div id="q5" style="display:none">
+          <div style="font-size:.72rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem">Question 5 of 5</div>
+          <div style="font-family:var(--font-d);font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:1.5rem">Are you happy with the service from your current lender?</div>
+          <div style="display:flex;flex-direction:column;gap:.7rem">
+            <button onclick="showResult()" class="q-opt">Yes, very happy</button>
+            <button onclick="showResult()" class="q-opt">It's okay — nothing special</button>
+            <button onclick="showResult()" class="q-opt">No — service has been poor</button>
+            <button onclick="showResult()" class="q-opt">I've had issues getting help</button>
+          </div>
+        </div>
+        <div id="quiz-result" style="display:none;text-align:center">
+          <div style="font-size:2rem;margin-bottom:1rem">🏥</div>
+          <div style="font-family:var(--font-d);font-size:1.3rem;font-weight:600;color:var(--white);margin-bottom:.75rem">Your Mortgage Needs Attention</div>
+          <div style="font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:2rem">Based on your answers, there's a good chance you're overpaying on your mortgage. The Gold Coast market has changed significantly — and your loan should reflect that.</div>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+            <a href="index.html#book" class="btn-gold">📅 Book Free Loan Review</a>
+            <button onclick="restartQuiz()" class="btn-outline">Retake Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="cta-band">
+  <div class="wrap">
+    <p class="eyebrow">Ready to Get Started?</p>
+    <h2>Your Dream Home Is Closer Than You Think.</h2>
+    <p class="s-sub">Book a free, no-obligation consultation with Karina today. We'll assess your situation and show you exactly where you stand — in under 20 minutes.</p>
+    <div class="cta-btns">
+      <a href="index.html#book" class="btn-gold" style="font-size:1rem;padding:1rem 2rem">📅 Book Free Consultation</a>
+      <a href="index.html#ai" class="btn-outline" style="font-size:1rem;padding:1rem 2rem">💬 Chat to Our AI First</a>
+    </div>
+    <p class="cta-fine">No credit check required · Response within 2 hours · $0 broker fee</p>
+  </div>
+</div>
+
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">Sorted <span>Mortgages</span></div>
+      <p class="f-desc">Karina Roebeck — your local Gold Coast mortgage broker with over 25 years of experience helping Australians find the right home loan.</p>
+      <p class="f-legal">Australian Credit Licence 389328 · Credit Representative 483427<br>Sanctuary Cove QLD 4212 · sortedmortgages.com.au</p>
+    </div>
+    <div>
+      <div class="f-head">Services</div>
+      <ul class="f-links">
+        <li><a href="first-home-buyers.html">First Home Buyers</a></li>
+        <li><a href="refinancing.html">Refinancing</a></li>
+        <li><a href="investment-loans.html">Investment Loans</a></li>
+        <li><a href="construction.html">Construction Loans</a></li>
+        <li><a href="self-employed.html">Self-Employed &amp; SMSF</a></li>
+        <li><a href="bridging.html">Bridging Finance</a></li>
+        <li><a href="debt-consolidation.html">Debt Consolidation</a></li>
+        <li><a href="commercial.html">Commercial</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Locations</div>
+      <ul class="f-links">
+        <li><a href="gold-coast.html">Gold Coast</a></li>
+        <li><a href="sanctuary-cove.html">Sanctuary Cove</a></li>
+        <li><a href="hope-island.html">Hope Island</a></li>
+        <li><a href="coomera.html">Coomera</a></li>
+        <li><a href="broadbeach.html">Broadbeach &amp; Burleigh</a></li>
+        <li><a href="brisbane.html">Brisbane</a></li>
+        <li><a href="tweed-heads.html">Tweed Heads</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Tools &amp; Info</div>
+      <ul class="f-links">
+        <li><a href="calculators.html">Calculators</a></li>
+        <li><a href="blog.html">Blog &amp; Guides</a></li>
+        <li><a href="about.html">About Karina</a></li>
+        <li><a href="loan-products.html">Loan Products</a></li>
+        <li><a href="index.html#book">Book a Call</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2025 Sorted Mortgages. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Use · Credit Guide · Disclaimer</span>
+  </div>
+</footer>
+
+
+<style>
+.q-opt{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.9rem 1.2rem;color:var(--white);font-family:var(--font-b);font-size:.88rem;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.q-opt:hover{border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.08);color:var(--gold-light)}
+</style>
+<script>
+// Borrowing calc
+let deps=0;
+function setDep(n){deps=n;[0,1,2,3].forEach(i=>{const b=document.getElementById('dep'+i);b.style.background=i===n?'rgba(201,168,76,.15)':'transparent';b.style.borderColor=i===n?'rgba(201,168,76,.4)':'rgba(255,255,255,.15)';b.style.color=i===n?'var(--gold-light)':'var(--muted)'})}
+document.getElementById('income').oninput=function(){document.getElementById('income-val').textContent='$'+parseInt(this.value).toLocaleString()};
+document.getElementById('expenses').oninput=function(){document.getElementById('exp-val').textContent='$'+parseInt(this.value).toLocaleString()};
+document.getElementById('rate').oninput=function(){document.getElementById('rate-val').textContent=parseFloat(this.value).toFixed(2)+'%'};
+function calcBorrowing(){
+  const inc=parseFloat(document.getElementById('income').value);
+  const exp=parseFloat(document.getElementById('expenses').value)*12;
+  const r=parseFloat(document.getElementById('rate').value)/100/12;
+  const depCost=[0,5000,9000,12000][deps];
+  const net=inc-exp-depCost;
+  const n=30*12;
+  const borrow=Math.round(net/12/r*(1-Math.pow(1+r,-n))/1000)*1000;
+  document.getElementById('borrow-amount').textContent='$'+borrow.toLocaleString();
+  const mRep=Math.round(borrow*r/(1-Math.pow(1+r,-n)));
+  document.getElementById('monthly-rep').textContent='$'+mRep.toLocaleString();
+  document.getElementById('deposit-20').textContent='$'+Math.round(borrow*0.2/1000)+'k';
+}
+
+// Stamp duty
+let sdState='QLD';
+function setState(s){sdState=s;['QLD','NSW'].forEach(k=>{const b=document.getElementById('s'+k);b.style.background=k===s?'rgba(201,168,76,.15)':'transparent';b.style.borderColor=k===s?'rgba(201,168,76,.4)':'rgba(255,255,255,.15)';b.style.color=k===s?'var(--gold-light)':'var(--muted)'})};
+document.getElementById('sd-price').oninput=function(){document.getElementById('sd-price-val').textContent='$'+parseInt(this.value).toLocaleString()};
+function calcStampDuty(){
+  const v=parseInt(document.getElementById('sd-price').value);
+  const buyer=document.querySelector('input[name=buyer]:checked').value;
+  let duty=0,saving=0;
+  if(sdState==='QLD'){
+    if(v<=500000){duty=v>0?Math.max(0,(v-350000)*3.5/100+1050):0}
+    else if(v<=1000000){duty=8750+(v-500000)*4.5/100}
+    else{duty=8750+22500+(v-1000000)*5.75/100}
+    if(buyer==='fhb'&&v<=550000){saving=Math.min(duty,8750);duty=Math.max(0,duty-saving)}
+  }else{
+    if(v<=14000){duty=v*1.25/100}
+    else if(v<=32000){duty=175+(v-14000)*1.5/100}
+    else if(v<=85000){duty=445+(v-32000)*1.75/100}
+    else if(v<=319000){duty=1372+(v-85000)*3.5/100}
+    else if(v<=1064000){duty=9562+(v-319000)*4.5/100}
+    else{duty=43087+(v-1064000)*5.5/100}
+    if(buyer==='fhb'&&v<=800000){saving=Math.round(duty*0.3);duty=Math.max(0,duty-saving)}
+  }
+  document.getElementById('sd-amount').textContent='$'+Math.round(duty).toLocaleString();
+  document.getElementById('sd-note').textContent=sdState+' — '+(buyer==='fhb'?'First Home Buyer':buyer==='oo'?'Owner Occupier':'Investor')+' estimate';
+  document.getElementById('sd-saving').textContent=saving>0?'$'+Math.round(saving).toLocaleString():'$0';
+  document.getElementById('sd-total-needed').textContent='$'+Math.round(v*0.1+duty).toLocaleString();
+}
+
+// Refi
+document.getElementById('loan-bal').oninput=function(){document.getElementById('bal-val').textContent='$'+parseInt(this.value).toLocaleString()};
+document.getElementById('curr-rate').oninput=function(){document.getElementById('curr-rate-val').textContent=parseFloat(this.value).toFixed(2)+'%'};
+document.getElementById('new-rate').oninput=function(){document.getElementById('new-rate-val').textContent=parseFloat(this.value).toFixed(2)+'%'};
+document.getElementById('yrs-rem').oninput=function(){document.getElementById('yrs-val').textContent=this.value+' years'};
+function calcRefi(){
+  const bal=parseFloat(document.getElementById('loan-bal').value);
+  const cr=parseFloat(document.getElementById('curr-rate').value)/100/12;
+  const nr=parseFloat(document.getElementById('new-rate').value)/100/12;
+  const n=parseFloat(document.getElementById('yrs-rem').value)*12;
+  const currPay=bal*cr/(1-Math.pow(1+cr,-n));
+  const newPay=bal*nr/(1-Math.pow(1+nr,-n));
+  const monthly=Math.round(currPay-newPay);
+  document.getElementById('refi-monthly').textContent=(monthly>0?'$':'−$')+Math.abs(monthly).toLocaleString();
+  document.getElementById('refi-annual').textContent='$'+(monthly*12).toLocaleString();
+  document.getElementById('refi-total').textContent='$'+(monthly*n).toLocaleString();
+}
+
+// Repayment
+let repType='pi';
+function setRepType(t){repType=t;['pi','io'].forEach(k=>{const b=document.getElementById('r'+k.toUpperCase());b.style.background=k===t?'rgba(201,168,76,.15)':'transparent';b.style.borderColor=k===t?'rgba(201,168,76,.4)':'rgba(255,255,255,.15)';b.style.color=k===t?'var(--gold-light)':'var(--muted)'})}
+document.getElementById('rep-amount').oninput=function(){document.getElementById('rep-amt-val').textContent='$'+parseInt(this.value).toLocaleString()};
+document.getElementById('rep-rate').oninput=function(){document.getElementById('rep-rate-val').textContent=parseFloat(this.value).toFixed(2)+'%'};
+document.getElementById('rep-term').oninput=function(){document.getElementById('rep-term-val').textContent=this.value+' years'};
+function calcRepayment(){
+  const amt=parseFloat(document.getElementById('rep-amount').value);
+  const r=parseFloat(document.getElementById('rep-rate').value)/100/12;
+  const n=parseFloat(document.getElementById('rep-term').value)*12;
+  let monthly;
+  if(repType==='io'){monthly=Math.round(amt*r)}
+  else{monthly=Math.round(amt*r/(1-Math.pow(1+r,-n)))}
+  document.getElementById('rep-monthly').textContent='$'+monthly.toLocaleString();
+  document.getElementById('rep-weekly').textContent='$'+Math.round(monthly*12/52).toLocaleString();
+  const totalPaid=repType==='io'?monthly*n:monthly*n;
+  const totalInt=repType==='io'?totalPaid:totalPaid-amt;
+  document.getElementById('rep-total-interest').textContent='$'+Math.round(totalInt/1000)+'k';
+}
+
+// Quiz
+let qScore=0;
+function qNext(qNum,score){qScore+=score;document.getElementById('q'+qNum).style.display='none';const next='q'+(qNum+1);document.getElementById(next).style.display='block'}
+function showResult(){document.getElementById('q5').style.display='none';document.getElementById('quiz-result').style.display='block'}
+function restartQuiz(){qScore=0;document.getElementById('quiz-result').style.display='none';[1,2,3,4,5].forEach(i=>document.getElementById('q'+i).style.display=i===1?'block':'none')}
+// run defaults
+calcBorrowing();calcStampDuty();calcRefi();calcRepayment();
+</script>
+
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq-item');
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+</script>
+</body></html>

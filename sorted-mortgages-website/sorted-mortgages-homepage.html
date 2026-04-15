@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorted Mortgages — Karina Roebeck | Gold Coast Mortgage Broker</title>
+<meta name="description" content="Karina Roebeck — Gold Coast's trusted mortgage broker with 25+ years experience. First home buyers, refinancing, investment loans. Sanctuary Cove QLD. ACL 389328.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2040;
+    --navy-light: #162b52;
+    --gold: #c9a84c;
+    --gold-light: #e4c06e;
+    --gold-pale: #f5e6c0;
+    --white: #ffffff;
+    --off-white: #f8f6f0;
+    --text-muted: rgba(255,255,255,0.62);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ══ KEYFRAMES ══ */
+  @keyframes goldPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0), 0 0 0 0 rgba(201,168,76,0); }
+    50%       { box-shadow: 0 0 18px 5px rgba(201,168,76,0.45), 0 0 36px 10px rgba(201,168,76,0.18); }
+  }
+  @keyframes outlinePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+    50%       { box-shadow: 0 0 22px 6px rgba(201,168,76,0.32), 0 4px 40px rgba(201,168,76,0.15); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+  }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+  @keyframes ripple {
+    0%   { transform: scale(0.75); opacity: 0.9; }
+    100% { transform: scale(1.3);  opacity: 0; }
+  }
+
+  /* ══ STICKY HEADER ══ */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: 70px;
+    padding: 0 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,22,40,0.82);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid rgba(201,168,76,0.14);
+    transition: background 0.3s;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--white); text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--gold); }
+
+  nav { display: flex; gap: 2.2rem; align-items: center; }
+  nav a {
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--text-muted); text-decoration: none;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold-light); }
+
+  .btn-nav {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    padding: 0.52rem 1.3rem !important;
+    border-radius: 5px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    font-size: 0.86rem !important;
+    letter-spacing: 0 !important;
+    animation: goldPulse 3s ease-in-out infinite;
+    transition: background 0.2s !important;
+  }
+  .btn-nav:hover { background: var(--gold-light) !important; }
+
+  /* ══ HERO ══ */
+  .hero {
+    min-height: 100vh;
+    padding: 110px 3rem 80px;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 60% at 75% 45%, rgba(201,168,76,0.09) 0%, transparent 60%),
+      radial-gradient(ellipse 45% 50% at 10% 85%, rgba(22,43,82,0.55) 0%, transparent 55%),
+      linear-gradient(155deg, #0a1628 0%, #0f2040 55%, #0a1628 100%);
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.035;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.7) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.7) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 25%, transparent 100%);
+  }
+
+  .hero-wrap {
+    max-width: 1160px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem; align-items: center;
+    position: relative; z-index: 2;
+  }
+
+  .hero-left { animation: fadeUp 0.85s cubic-bezier(0.22,1,0.36,1) both; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.28);
+    border-radius: 100px;
+    padding: 0.38rem 1rem;
+    font-size: 0.72rem; font-weight: 600;
+    color: var(--gold-light); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 1.8rem;
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%; background: var(--gold);
+    flex-shrink: 0;
+    animation: goldPulse 2.2s ease-in-out infinite;
+  }
+
+  h1.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4.8vw, 4rem);
+    font-weight: 600; line-height: 1.12;
+    color: var(--white); margin-bottom: 1.6rem;
+  }
+  h1.hero-title .accent {
+    color: var(--gold-light);
+    position: relative; display: inline-block;
+  }
+  h1.hero-title .accent::after {
+    content: '';
+    position: absolute; bottom: 4px; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 40%, var(--gold-light) 60%, transparent 100%);
+    background-size: 200% auto;
+    animation: shimmer 3.5s linear infinite;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-muted);
+    max-width: 500px; line-height: 1.75;
+    margin-bottom: 2.6rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-gold {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--gold); color: var(--navy);
+    font-family: var(--font-body); font-size: 0.96rem; font-weight: 600;
+    padding: 0.95rem 1.9rem; border-radius: 7px;
+    text-decoration: none; border: none; cursor: pointer;
+    animation: goldPulse 3.2s ease-in-out infinite;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: var(--white);
+    font-family: var(--font-body); font-size: 0.96rem; font-weight: 500;
+    padding: 0.95rem 1.9rem; border-radius: 7px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.22); cursor: pointer;
+    animation: outlinePulse 3.6s ease-in-out infinite;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+
+  /* hero right */
+  .hero-right {
+    display: flex; flex-direction: column; gap: 1.3rem;
+    animation: fadeUp 0.85s 0.18s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .glass-card {
+    background: rgba(255,255,255,0.045);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 18px;
+    padding: 1.7rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.55), transparent);
+  }
+  .gc-label {
+    font-size: 0.7rem; font-weight: 600;
+    color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .gc-val {
+    font-family: var(--font-display);
+    font-size: 2.2rem; font-weight: 600;
+    color: var(--white); line-height: 1;
+  }
+  .gc-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .mini-tile {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.14);
+    border-radius: 12px;
+    padding: 1.1rem;
+    text-align: center;
+  }
+  .mini-num {
+    font-family: var(--font-display);
+    font-size: 1.55rem; font-weight: 600;
+    color: var(--gold-light); display: block;
+  }
+  .mini-lbl { font-size: 0.7rem; color: var(--text-muted); line-height: 1.35; margin-top: 0.2rem; }
+
+  /* ══ TRUST MARQUEE ══ */
+  .trust-bar {
+    background: rgba(255,255,255,0.025);
+    border-top: 1px solid rgba(201,168,76,0.14);
+    border-bottom: 1px solid rgba(201,168,76,0.14);
+    padding: 0.95rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; align-items: center; gap: 3.2rem;
+    width: max-content;
+    animation: marquee 24s linear infinite;
+  }
+  .ti {
+    display: flex; align-items: center; gap: 0.6rem;
+    white-space: nowrap; font-size: 0.8rem; font-weight: 500;
+    color: var(--text-muted); letter-spacing: 0.03em;
+  }
+  .ti-icon {
+    width: 26px; height: 26px;
+    background: rgba(201,168,76,0.14); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .ti-sep { width: 4px; height: 4px; background: rgba(201,168,76,0.38); border-radius: 50%; flex-shrink: 0; }
+
+  /* ══ SHARED SECTION STYLES ══ */
+  section { padding: 7rem 3rem; }
+  .wrap { max-width: 1160px; margin: 0 auto; }
+
+  .eyebrow {
+    font-size: 0.7rem; font-weight: 600; color: var(--gold);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  h2.s-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 600;
+    color: var(--white); line-height: 1.18; margin-bottom: 1rem;
+  }
+  p.s-sub {
+    font-size: 1rem; color: var(--text-muted); line-height: 1.75;
+    max-width: 560px;
+  }
+  .center { text-align: center; }
+  .center .s-sub { margin: 0 auto; }
+
+  /* ══ STATS ══ */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 18px; overflow: hidden;
+  }
+  .stat {
+    padding: 2.8rem 2rem; text-align: center;
+    background: rgba(255,255,255,0.03);
+    border-right: 1px solid rgba(201,168,76,0.1);
+    transition: background 0.25s;
+  }
+  .stat:last-child { border-right: none; }
+  .stat:hover { background: rgba(201,168,76,0.06); }
+  .stat-n {
+    font-family: var(--font-display);
+    font-size: 2.6rem; font-weight: 700;
+    color: var(--gold-light); line-height: 1; margin-bottom: 0.45rem;
+  }
+  .stat-l { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* ══ SERVICES ══ */
+  .services-bg {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem; margin-top: 3.5rem;
+  }
+  .svc {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.11);
+    border-radius: 16px; padding: 2rem;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: border-color 0.25s, background 0.25s, transform 0.2s;
+  }
+  .svc::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .svc:hover { border-color: rgba(201,168,76,0.38); background: rgba(201,168,76,0.055); transform: translateY(-4px); }
+  .svc:hover::after { opacity: 1; }
+  .svc-icon {
+    width: 50px; height: 50px;
+    background: rgba(201,168,76,0.11);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 22px; margin-bottom: 1.2rem;
+  }
+  .svc-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .svc-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.65; }
+  .svc-link {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.78rem; color: var(--gold); font-weight: 500;
+    margin-top: 1.1rem; text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .svc:hover .svc-link { gap: 0.55rem; }
+
+  /* ══ PROCESS ══ */
+  .process-bg {
+    background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%);
+  }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 4.5rem;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 35px;
+    left: calc(12.5% + 0px); right: calc(12.5% + 0px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.5) 20%, rgba(201,168,76,0.5) 80%, transparent 100%);
+  }
+  .step { text-align: center; padding: 0 2rem; }
+  .step-circle {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: var(--navy-mid);
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.6rem;
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 600; color: var(--gold);
+    position: relative; z-index: 1;
+    animation: goldPulse 3s ease-in-out infinite;
+  }
+  .step:nth-child(2) .step-circle { animation-delay: 0.5s; }
+  .step:nth-child(3) .step-circle { animation-delay: 1s; }
+  .step:nth-child(4) .step-circle { animation-delay: 1.5s; }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.55rem;
+  }
+  .step-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ══ VOICE AI ══ */
+  .voice-bg {
+    background:
+      radial-gradient(ellipse 65% 75% at 50% 50%, rgba(201,168,76,0.065) 0%, transparent 70%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+  .voice-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .voice-checks { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.8rem; }
+  .vc {
+    display: flex; gap: 0.8rem; align-items: flex-start;
+    font-size: 0.9rem; color: var(--text-muted);
+  }
+  .vc-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--gold);
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  .voice-widget {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.22);
+    border-radius: 22px; padding: 2.6rem;
+    text-align: center; position: relative; overflow: hidden;
+    animation: float 4.5s ease-in-out infinite;
+  }
+  .voice-widget::before {
+    content: '';
+    position: absolute; inset: -1px; border-radius: 22px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.28), transparent 38%, transparent 62%, rgba(201,168,76,0.12));
+    pointer-events: none;
+  }
+  .orb {
+    width: 110px; height: 110px;
+    background: radial-gradient(circle, rgba(201,168,76,0.28) 0%, rgba(201,168,76,0.04) 65%, transparent 100%);
+    border-radius: 50%;
+    margin: 0 auto 1.6rem;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .orb::before, .orb::after {
+    content: '';
+    position: absolute; border: 1px solid rgba(201,168,76,0.28); border-radius: 50%;
+    animation: ripple 2.2s ease-out infinite;
+  }
+  .orb::before { width: 130%; height: 130%; animation-delay: 0s; }
+  .orb::after  { width: 160%; height: 160%; animation-delay: 0.55s; }
+  .orb-icon { font-size: 2.2rem; }
+  .vw-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem;
+  }
+  .vw-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 1.6rem; }
+  .btn-voice {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--gold); color: var(--navy);
+    font-family: var(--font-body); font-size: 0.92rem; font-weight: 700;
+    padding: 0.85rem 1.8rem; border-radius: 100px;
+    border: none; cursor: pointer; letter-spacing: 0.02em;
+    animation: goldPulse 2.8s ease-in-out infinite;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-voice:hover { background: var(--gold-light); transform: scale(1.04); }
+  .chat-preview { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.6rem; text-align: left; }
+  .bubble {
+    padding: 0.7rem 1.05rem; border-radius: 14px;
+    font-size: 0.81rem; max-width: 88%; line-height: 1.55;
+  }
+  .bubble-ai {
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold-pale); align-self: flex-start; border-bottom-left-radius: 4px;
+  }
+  .bubble-user {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); align-self: flex-end; border-bottom-right-radius: 4px; margin-left: auto;
+  }
+
+  /* ══ CALCULATORS ══ */
+  .calc-bg {
+    background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy) 100%);
+  }
+  .calc-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.3rem; margin-top: 3rem;
+  }
+  .calc-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.11);
+    border-radius: 15px; padding: 1.7rem 1.9rem;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: all 0.25s;
+  }
+  .calc-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--gold); opacity: 0; transition: opacity 0.25s;
+  }
+  .calc-card:hover { border-color: rgba(201,168,76,0.33); background: rgba(201,168,76,0.05); transform: translateY(-3px); }
+  .calc-card:hover::before { opacity: 1; }
+  .calc-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+  .calc-name { font-weight: 600; font-size: 0.96rem; color: var(--white); margin-bottom: 0.4rem; }
+  .calc-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+  .calc-action {
+    display: flex; align-items: center; gap: 0.3rem;
+    font-size: 0.77rem; color: var(--gold); font-weight: 500; margin-top: 0.8rem;
+  }
+  .calc-card.featured {
+    border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.065);
+  }
+
+  /* ══ LENDERS ══ */
+  .lenders-bg {
+    background: rgba(255,255,255,0.018);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 3.8rem 3rem;
+  }
+  .lenders-label { text-align: center; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2.2rem; }
+  .lenders-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.8rem; }
+  .lender {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 8px; padding: 0.55rem 1.35rem;
+    font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.48);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: border-color 0.22s, color 0.22s;
+  }
+  .lender:hover { border-color: rgba(201,168,76,0.38); color: var(--gold-light); }
+
+  /* ══ BIO ══ */
+  .bio-grid {
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 5rem; align-items: center;
+  }
+  .bio-img {
+    aspect-ratio: 3/4;
+    background: linear-gradient(155deg, var(--navy-light) 0%, rgba(201,168,76,0.07) 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.1rem; position: relative; overflow: hidden;
+  }
+  .bio-img::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at 65% 35%, rgba(201,168,76,0.1) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .bio-avatar {
+    width: 88px; height: 88px;
+    background: rgba(201,168,76,0.13); border: 2px solid var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--gold);
+    position: relative; z-index: 1;
+  }
+  .bio-img-note { font-size: 0.78rem; color: rgba(255,255,255,0.3); text-align: center; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+  .bio-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.82; margin-bottom: 1.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.2rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.24);
+    border-radius: 100px; padding: 0.33rem 0.88rem;
+    font-size: 0.73rem; font-weight: 500;
+    color: var(--gold-light); letter-spacing: 0.03em;
+  }
+
+  /* ══ CTA BAND ══ */
+  .cta-band {
+    background:
+      radial-gradient(ellipse 90% 110% at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 68%),
+      linear-gradient(140deg, var(--navy-light) 0%, var(--navy-mid) 100%);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 6rem 3rem; text-align: center;
+  }
+  .cta-band h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); margin-bottom: 1rem; }
+  .cta-band .s-sub { text-align: center; margin: 0 auto 2.8rem; max-width: 500px; }
+  .cta-btns { display: flex; gap: 1.1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-fine { font-size: 0.76rem; color: rgba(255,255,255,0.28); margin-top: 1.6rem; }
+
+  /* ══ FOOTER ══ */
+  footer {
+    background: rgba(0,0,0,0.28);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 4rem 3rem 2.5rem;
+  }
+  .footer-grid {
+    max-width: 1160px; margin: 0 auto;
+    display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+    gap: 3.5rem; margin-bottom: 3rem;
+  }
+  .f-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.8rem;
+  }
+  .f-logo span { color: var(--gold); }
+  .f-desc { font-size: 0.81rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 1rem; }
+  .f-legal { font-size: 0.69rem; color: rgba(255,255,255,0.28); line-height: 1.7; }
+  .f-head { font-size: 0.68rem; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+  .f-links { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .f-links a { font-size: 0.81rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .f-links a:hover { color: var(--gold-light); }
+  .f-bottom {
+    max-width: 1160px; margin: 0 auto;
+    padding-top: 1.8rem; border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.73rem; color: rgba(255,255,255,0.28);
+  }
+
+  /* ══ SCROLL FADE ══ */
+  .fade-up {
+    opacity: 0; transform: translateY(26px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .fade-up.in { opacity: 1; transform: translateY(0); }
+
+  /* ══ RESPONSIVE ══ */
+  @media (max-width: 960px) {
+    header { padding: 0 1.5rem; }
+    nav a:not(.btn-nav) { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 100px 1.5rem 60px; }
+    .hero-wrap { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .services-grid, .calc-grid { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .voice-grid, .bio-grid { grid-template-columns: 1fr; }
+    .bio-img { max-height: 180px; flex-direction: row; padding: 1.5rem; aspect-ratio: auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .lenders-bg { padding: 3rem 1.5rem; }
+    .cta-band { padding: 5rem 1.5rem; }
+  }
+  @media (max-width: 580px) {
+    .services-grid, .calc-grid, .steps, .stats-row { grid-template-columns: 1fr; }
+    .mini-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <a href="/" class="logo">Sorted <span>Mortgages</span></a>
+  <nav>
+    <a href="#">Home Loans</a>
+    <a href="#">Refinance</a>
+    <a href="#">Invest</a>
+    <a href="#">Calculators</a>
+    <a href="#">About</a>
+    <a href="#book" class="btn-nav">Book a Call</a>
+  </nav>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-wrap">
+
+    <div class="hero-left">
+      <div class="badge"><span class="badge-dot"></span>Gold Coast's Trusted Mortgage Broker</div>
+      <h1 class="hero-title">
+        Get Your Home Loan<br>
+        <span class="accent">Sorted.</span> Right Here.
+      </h1>
+      <p class="hero-sub">
+        Karina Roebeck has been helping Gold Coast families, first home buyers, and investors find the right loan for over 25 years. Expert guidance. Real results. No broker fee.
+      </p>
+      <div class="hero-btns">
+        <a href="#book" class="btn-gold">📅 Book a Free Consultation</a>
+        <a href="#ai" class="btn-outline">🎙️ Chat with Our AI</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="glass-card">
+        <div class="gc-label">Borrowing Power Estimate</div>
+        <div class="gc-val">$680,000</div>
+        <div class="gc-sub">Based on $95k household income · 4.99% comparison rate</div>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-tile"><span class="mini-num">25+</span><div class="mini-lbl">Years Experience</div></div>
+        <div class="mini-tile"><span class="mini-num">40+</span><div class="mini-lbl">Lender Panel</div></div>
+        <div class="mini-tile"><span class="mini-num">⭐ 5.0</span><div class="mini-lbl">Google Rating</div></div>
+        <div class="mini-tile"><span class="mini-num">$0</span><div class="mini-lbl">Broker Fee</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ TRUST MARQUEE ══ -->
+<div class="trust-bar">
+  <div class="marquee-track">
+    <div class="ti"><div class="ti-icon">✅</div> ACL 389328 — Licensed Broker</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">⭐</div> 5-Star Google Reviews</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🏆</div> 25+ Years Gold Coast Experience</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🔒</div> ASIC Credit Rep 483427</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🏡</div> Sanctuary Cove Specialists</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">💬</div> Free Consultation — No Obligation</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">💰</div> Access to 40+ Lenders</div>
+    <div class="ti-sep"></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ti"><div class="ti-icon">✅</div> ACL 389328 — Licensed Broker</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">⭐</div> 5-Star Google Reviews</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🏆</div> 25+ Years Gold Coast Experience</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🔒</div> ASIC Credit Rep 483427</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">🏡</div> Sanctuary Cove Specialists</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">💬</div> Free Consultation — No Obligation</div>
+    <div class="ti-sep"></div>
+    <div class="ti"><div class="ti-icon">💰</div> Access to 40+ Lenders</div>
+    <div class="ti-sep"></div>
+  </div>
+</div>
+
+<!-- ══ STATS ══ -->
+<section style="padding: 5rem 3rem; background: var(--navy);">
+  <div class="wrap">
+    <div class="stats-row fade-up">
+      <div class="stat"><div class="stat-n">$1.2B+</div><div class="stat-l">Loans Settled</div></div>
+      <div class="stat"><div class="stat-n">2,400+</div><div class="stat-l">Happy Clients</div></div>
+      <div class="stat"><div class="stat-n">40+</div><div class="stat-l">Lenders on Panel</div></div>
+      <div class="stat"><div class="stat-n">25 Yrs</div><div class="stat-l">Industry Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services-bg">
+  <div class="wrap">
+    <div class="center fade-up">
+      <p class="eyebrow">What We Do</p>
+      <h2 class="s-title">Every Loan. Every Stage of Life.</h2>
+      <p class="s-sub">Whether you're buying your first home, investing, or refinancing to save — we have a solution tailored for you.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc fade-up">
+        <div class="svc-icon">🏠</div>
+        <div class="svc-name">First Home Buyers</div>
+        <div class="svc-desc">Navigate grants, LMI waivers, and the full purchase process with a guide who's done it thousands of times.</div>
+        <a href="#" class="svc-link">Learn more →</a>
+      </div>
+      <div class="svc fade-up">
+        <div class="svc-icon">🔄</div>
+        <div class="svc-name">Refinancing</div>
+        <div class="svc-desc">Could you be saving hundreds monthly? We search 40+ lenders and find you a better deal — fast.</div>
+        <a href="#" class="svc-link">Calculate savings →</a>
+      </div>
+      <div class="svc fade-up">
+        <div class="svc-icon">📈</div>
+        <div class="svc-name">Investment Loans</div>
+        <div class="svc-desc">Build your property portfolio with smart lending strategies designed for both seasoned and first-time investors.</div>
+        <a href="#" class="svc-link">Start investing →</a>
+      </div>
+      <div class="svc fade-up">
+        <div class="svc-icon">🏗️</div>
+        <div class="svc-name">Construction Loans</div>
+        <div class="svc-desc">Building your dream home? We manage the progress draw process so you never pay more than you need to.</div>
+        <a href="#" class="svc-link">Explore options →</a>
+      </div>
+      <div class="svc fade-up">
+        <div class="svc-icon">💼</div>
+        <div class="svc-name">Self-Employed &amp; SMSF</div>
+        <div class="svc-desc">Low-doc, alt-doc, and SMSF lending for business owners and self-managed super fund borrowers.</div>
+        <a href="#" class="svc-link">Check eligibility →</a>
+      </div>
+      <div class="svc fade-up">
+        <div class="svc-icon">🌉</div>
+        <div class="svc-name">Bridging Finance</div>
+        <div class="svc-desc">Buying before you sell? We bridge the gap so you never miss out on your next property.</div>
+        <a href="#" class="svc-link">Get a quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section class="process-bg">
+  <div class="wrap">
+    <div class="center fade-up">
+      <p class="eyebrow">How It Works</p>
+      <h2 class="s-title">Your Loan, Sorted in 4 Steps</h2>
+      <p class="s-sub">From first call to settlement — simple, transparent, and stress-free.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-circle">1</div>
+        <div class="step-title">Free Consultation</div>
+        <div class="step-desc">Chat with Karina by phone, video, or in person. We understand your goals with zero pressure.</div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-circle">2</div>
+        <div class="step-title">Loan Comparison</div>
+        <div class="step-desc">We search 40+ lenders and present your best 3–5 options with clear, simple comparisons.</div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-circle">3</div>
+        <div class="step-title">Application &amp; Approval</div>
+        <div class="step-desc">We handle the paperwork, liaise with lenders, and keep you updated every step of the way.</div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-circle">4</div>
+        <div class="step-title">Settlement &amp; Beyond</div>
+        <div class="step-desc">We're with you at settlement and review your loan annually so you're always on the best rate.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VOICE AI ══ -->
+<section class="voice-bg" id="ai">
+  <div class="wrap">
+    <div class="voice-grid">
+      <div>
+        <p class="eyebrow fade-up">AI-Powered Support</p>
+        <h2 class="s-title fade-up">Get Answers Instantly, 24/7</h2>
+        <p class="s-sub fade-up">Our AI assistant is trained on every loan product, rate, and FAQ. Ask anything — or let it book you a call with Karina directly.</p>
+        <div class="voice-checks fade-up">
+          <div class="vc"><div class="vc-dot">✓</div> Answers questions about borrowing power, rates &amp; eligibility</div>
+          <div class="vc"><div class="vc-dot">✓</div> Books appointments straight into Karina's calendar</div>
+          <div class="vc"><div class="vc-dot">✓</div> Available evenings, weekends &amp; public holidays</div>
+          <div class="vc"><div class="vc-dot">✓</div> Speaks naturally — no forms, no waiting on hold</div>
+        </div>
+      </div>
+      <div class="voice-widget fade-up">
+        <div class="orb"><div class="orb-icon">🎙️</div></div>
+        <div class="vw-title">Ask Sorted AI</div>
+        <div class="vw-sub">Powered by conversational AI · Available 24/7</div>
+        <button class="btn-voice">▶ Start Talking Now</button>
+        <div class="chat-preview">
+          <div class="bubble bubble-ai">Hi! I'm Sorted's AI. How much are you looking to borrow, and is this for a first home or investment? 🏡</div>
+          <div class="bubble bubble-user">First home, around $600k in Hope Island.</div>
+          <div class="bubble bubble-ai">Great choice! With a 10% deposit you'd be looking at repayments around $2,850/mo at current rates. Want me to book you a call with Karina?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CALCULATORS ══ -->
+<section class="calc-bg">
+  <div class="wrap">
+    <div class="fade-up">
+      <p class="eyebrow">Free Tools</p>
+      <h2 class="s-title">Run the Numbers</h2>
+      <p class="s-sub">Instant estimates — no personal info required to get started.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-card fade-up">
+        <div class="calc-icon">💰</div>
+        <div class="calc-name">Borrowing Power</div>
+        <div class="calc-desc">See how much you could borrow based on your income and expenses.</div>
+        <div class="calc-action">Try calculator →</div>
+      </div>
+      <div class="calc-card fade-up">
+        <div class="calc-icon">📋</div>
+        <div class="calc-name">Stamp Duty (QLD &amp; NSW)</div>
+        <div class="calc-desc">Instantly calculate stamp duty — including first home buyer concessions.</div>
+        <div class="calc-action">Calculate now →</div>
+      </div>
+      <div class="calc-card fade-up">
+        <div class="calc-icon">💹</div>
+        <div class="calc-name">Refinance Savings</div>
+        <div class="calc-desc">See exactly how much you'd save by switching to a lower rate today.</div>
+        <div class="calc-action">See my savings →</div>
+      </div>
+      <div class="calc-card fade-up">
+        <div class="calc-icon">📊</div>
+        <div class="calc-name">Repayment Calculator</div>
+        <div class="calc-desc">Compare repayments across loan amounts, terms, and rate types.</div>
+        <div class="calc-action">Calculate repayments →</div>
+      </div>
+      <div class="calc-card fade-up">
+        <div class="calc-icon">🩺</div>
+        <div class="calc-name">Mortgage Health Check</div>
+        <div class="calc-desc">5 quick questions to discover if your loan is still working for you.</div>
+        <div class="calc-action">Check my mortgage →</div>
+      </div>
+      <div class="calc-card featured fade-up">
+        <div class="calc-icon">📅</div>
+        <div class="calc-name">Talk to Karina</div>
+        <div class="calc-desc">Skip the calculators — book a free 20-min call and get a personalised assessment.</div>
+        <div class="calc-action" style="color: var(--gold-light);">Book free call →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LENDERS ══ -->
+<div class="lenders-bg">
+  <div class="lenders-label">Access to 40+ Lenders on Our Panel</div>
+  <div class="lenders-wrap">
+    <div class="lender">CBA</div>
+    <div class="lender">ANZ</div>
+    <div class="lender">Westpac</div>
+    <div class="lender">NAB</div>
+    <div class="lender">Macquarie</div>
+    <div class="lender">ING</div>
+    <div class="lender">St George</div>
+    <div class="lender">Suncorp</div>
+    <div class="lender">Bankwest</div>
+    <div class="lender">Pepper Money</div>
+    <div class="lender">Liberty</div>
+    <div class="lender">AMP</div>
+    <div class="lender">Firstmac</div>
+    <div class="lender">RAMS</div>
+    <div class="lender">ME Bank</div>
+    <div class="lender">Athena</div>
+    <div class="lender">+ 24 More</div>
+  </div>
+</div>
+
+<!-- ══ KARINA BIO ══ -->
+<section style="background: var(--navy);">
+  <div class="wrap">
+    <div class="bio-grid">
+      <div class="bio-img fade-up">
+        <div class="bio-avatar">KR</div>
+        <div class="bio-img-note">Replace with Karina's professional headshot</div>
+      </div>
+      <div class="fade-up">
+        <p class="eyebrow">Your Broker</p>
+        <h2 class="s-title">Meet Karina Roebeck</h2>
+        <p class="bio-desc">With over 25 years in the industry and deep roots in Sanctuary Cove and the Gold Coast, Karina understands the local market like no one else. She's helped thousands of Queenslanders buy their first home, grow their portfolio, and save money on their existing loans.</p>
+        <p class="bio-desc">Her approach is simple: no jargon, no pressure, and a genuine focus on what's best for you — not just the lender.</p>
+        <div class="chips">
+          <span class="chip">✅ ACL 389328</span>
+          <span class="chip">🆔 Credit Rep 483427</span>
+          <span class="chip">🏆 25+ Years Experience</span>
+          <span class="chip">📍 Sanctuary Cove, QLD</span>
+          <span class="chip">⭐ 5-Star Rated</span>
+        </div>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="#book" class="btn-gold">Book with Karina</a>
+          <a href="#" class="btn-outline">Read Reviews</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BAND ══ -->
+<div class="cta-band" id="book">
+  <div class="wrap">
+    <p class="eyebrow">Ready to Get Started?</p>
+    <h2 class="s-title">Your Dream Home Is Closer<br>Than You Think.</h2>
+    <p class="s-sub">Book a free, no-obligation consultation with Karina today. We'll assess your situation and show you exactly where you stand — in under 20 minutes.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-gold" style="font-size: 1rem; padding: 1.05rem 2.1rem;">📅 Book Free Consultation</a>
+      <a href="#ai" class="btn-outline" style="font-size: 1rem; padding: 1.05rem 2.1rem;">💬 Chat to Our AI First</a>
+    </div>
+    <p class="cta-fine">No credit check required · Response within 2 hours · $0 broker fee</p>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">Sorted <span>Mortgages</span></div>
+      <p class="f-desc">Karina Roebeck — your local Gold Coast mortgage broker with over 25 years of experience helping Australians find the right home loan.</p>
+      <p class="f-legal">Australian Credit Licence 389328 · Credit Representative 483427<br>Sanctuary Cove QLD 4212 · sortedmortgages.com.au</p>
+    </div>
+    <div>
+      <div class="f-head">Services</div>
+      <ul class="f-links">
+        <li><a href="#">First Home Buyers</a></li>
+        <li><a href="#">Refinancing</a></li>
+        <li><a href="#">Investment Loans</a></li>
+        <li><a href="#">Construction Loans</a></li>
+        <li><a href="#">Self-Employed</a></li>
+        <li><a href="#">Bridging Finance</a></li>
+        <li><a href="#">Debt Consolidation</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Locations</div>
+      <ul class="f-links">
+        <li><a href="#">Gold Coast</a></li>
+        <li><a href="#">Sanctuary Cove</a></li>
+        <li><a href="#">Hope Island</a></li>
+        <li><a href="#">Coomera</a></li>
+        <li><a href="#">Broadbeach</a></li>
+        <li><a href="#">Brisbane</a></li>
+        <li><a href="#">Tweed Heads</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Tools</div>
+      <ul class="f-links">
+        <li><a href="#">Borrowing Power</a></li>
+        <li><a href="#">Stamp Duty Calculator</a></li>
+        <li><a href="#">Refinance Savings</a></li>
+        <li><a href="#">Repayment Calculator</a></li>
+        <li><a href="#">Mortgage Health Check</a></li>
+        <li><a href="#">Book a Call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2025 Sorted Mortgages. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Use · Credit Guide · Disclaimer</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

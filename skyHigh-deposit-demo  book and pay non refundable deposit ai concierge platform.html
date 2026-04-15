@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky High Systems — Live Booking & Payment Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0A0A09;
+  --surface:#111110;
+  --surface2:#191918;
+  --surface3:#222220;
+  --border:#2A2A28;
+  --border2:#383836;
+  --text:#F0EDE8;
+  --text2:#9A9790;
+  --text3:#5A5855;
+  --gold:#C9A96E;
+  --gold2:#E8C98A;
+  --gold-dim:rgba(201,169,110,0.12);
+  --gold-border:rgba(201,169,110,0.25);
+  --green:#4ADE80;
+  --green-dim:rgba(74,222,128,0.12);
+  --stripe:#635BFF;
+  --paypal:#003087;
+  --red:#F87171;
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);}
+
+/* ── LAYOUT ── */
+.page{display:grid;grid-template-columns:1fr 420px;height:100vh;}
+
+/* ── LEFT PANEL ── */
+.left{
+  display:flex;flex-direction:column;padding:44px 52px;
+  border-right:1px solid var(--border);overflow:hidden;
+  position:relative;
+}
+/* Subtle dot grid */
+.left::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,var(--border) 1px,transparent 1px);
+  background-size:32px 32px;opacity:0.6;pointer-events:none;
+}
+.lc{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;}
+
+/* Header */
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{
+  width:32px;height:32px;border-radius:6px;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+}
+.brand-mark svg{width:16px;height:16px;}
+.brand-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:600;letter-spacing:0.02em;color:var(--text);}
+.brand-sub{font-size:10px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;}
+.live-chip{
+  display:flex;align-items:center;gap:7px;
+  font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--green);border:1px solid rgba(74,222,128,0.25);
+  background:var(--green-dim);border-radius:100px;padding:6px 12px;
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:ldot 1.8s infinite;}
+@keyframes ldot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.5);}50%{opacity:.5;box-shadow:0 0 0 5px rgba(74,222,128,0);}}
+
+/* Hero */
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.kicker{
+  font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.kicker::before{content:'';width:24px;height:1px;background:var(--gold);}
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,4vw,58px);font-weight:700;
+  line-height:1.08;letter-spacing:-0.02em;
+  color:var(--text);margin-bottom:20px;
+}
+h1 span{color:var(--gold);}
+.sub{
+  font-size:13px;font-weight:300;line-height:1.85;
+  color:var(--text2);max-width:400px;margin-bottom:40px;
+}
+
+/* Stats */
+.stats{display:flex;gap:24px;margin-bottom:44px;}
+.stat{border-left:2px solid var(--gold-border);padding-left:16px;}
+.stat-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--gold);line-height:1;}
+.stat-lbl{font-size:10px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;}
+
+/* Flow steps */
+.flow{display:flex;align-items:center;gap:0;margin-bottom:44px;}
+.flow-step{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:500;letter-spacing:0.04em;
+  color:var(--text3);padding:6px 0;
+}
+.flow-step.done{color:var(--green);}
+.flow-step.active{color:var(--text);}
+.flow-num{
+  width:22px;height:22px;border-radius:50%;
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:500;flex-shrink:0;
+  transition:all 0.4s;
+}
+.flow-step.done .flow-num{background:var(--green);border-color:var(--green);color:#000;}
+.flow-step.active .flow-num{background:var(--gold);border-color:var(--gold);color:#000;}
+.flow-arrow{color:var(--border2);font-size:12px;margin:0 8px;}
+
+/* Business selectors */
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;}
+.biz-card{
+  background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:12px 14px;cursor:pointer;transition:all 0.2s;
+}
+.biz-card:hover{border-color:var(--border2);background:var(--surface3);}
+.biz-card.selected{border-color:var(--gold);background:var(--gold-dim);}
+.biz-icon{font-size:18px;margin-bottom:6px;}
+.biz-name{font-size:11px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.biz-desc{font-size:10px;color:var(--text3);}
+
+/* Bottom bar */
+.bottom-bar{margin-top:auto;padding-top:24px;border-top:1px solid var(--border);}
+.integrations{display:flex;align-items:center;gap:12px;}
+.int-label{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);}
+.int-badge{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:500;
+  padding:5px 12px;border-radius:4px;border:1px solid var(--border2);
+  background:var(--surface2);color:var(--text2);
+}
+.int-badge.stripe{border-color:rgba(99,91,255,0.4);color:#a5a0ff;}
+.int-badge.paypal{border-color:rgba(0,112,255,0.3);color:#60a5fa;}
+.int-dot{width:6px;height:6px;border-radius:50%;}
+.int-badge.stripe .int-dot{background:#635BFF;}
+.int-badge.paypal .int-dot{background:#0070ff;}
+
+/* ── RIGHT: WIDGET ── */
+.right{display:flex;background:var(--surface);position:relative;}
+.widget{width:100%;display:flex;flex-direction:column;border-left:1px solid var(--border);}
+
+/* Widget header */
+.w-head{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface);
+}
+.w-ava{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold) 0%,#9A7440 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#0A0A09;
+  flex-shrink:0;position:relative;
+}
+.w-ava::after{
+  content:'';position:absolute;inset:-2px;border-radius:50%;
+  border:1px solid var(--gold-border);
+}
+.w-ava-status{position:absolute;bottom:0;right:0;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid var(--surface);}
+.w-info{flex:1;}
+.w-name{font-size:13px;font-weight:500;color:var(--text);}
+.w-role{font-size:10px;color:var(--text3);font-weight:300;}
+.w-badge{
+  font-size:9px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--gold-border);
+  background:var(--gold-dim);border-radius:3px;padding:3px 8px;
+}
+
+/* Context bar */
+.ctx-bar{
+  padding:8px 18px;border-bottom:1px solid var(--border);
+  background:var(--surface2);
+  display:flex;align-items:center;gap:8px;
+}
+.ctx-biz{font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);}
+.ctx-sep{color:var(--border2);}
+.ctx-mode{font-size:10px;color:var(--text3);}
+
+/* Chat */
+.w-chat{
+  flex:1;overflow-y:auto;padding:16px 16px 8px;
+  display:flex;flex-direction:column;gap:10px;
+  scroll-behavior:smooth;
+}
+.w-chat::-webkit-scrollbar{width:2px;}
+.w-chat::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.msg{display:flex;flex-direction:column;gap:2px;animation:mi .32s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes mi{from{opacity:0;transform:translateY(10px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.msg.user{align-items:flex-end;}
+.msg.agent{align-items:flex-start;}
+.msg-who{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);padding:0 3px;}
+.msg-bubble{
+  max-width:86%;padding:9px 13px;
+  font-size:12.5px;line-height:1.6;border-radius:3px;
+}
+.msg.agent .msg-bubble{
+  background:var(--surface3);color:var(--text);
+  border-left:2px solid var(--gold);
+}
+.msg.user .msg-bubble{background:var(--gold);color:#0A0A09;font-weight:500;}
+
+/* Time slot picker */
+.slot-picker{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:6px;padding:12px 14px;max-width:290px;
+  margin-top:4px;animation:mi .32s ease both;
+}
+.slot-title{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.slot{
+  padding:8px 10px;border:1px solid var(--border2);border-radius:4px;
+  font-size:11px;font-weight:500;color:var(--text2);cursor:pointer;
+  background:var(--surface3);transition:all .18s;text-align:center;
+}
+.slot:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);}
+.slot.picked{border-color:var(--gold);background:var(--gold-dim);color:var(--gold);}
+.slot.unavail{opacity:.35;cursor:not-allowed;}
+
+/* Payment card */
+.pay-card{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:6px;padding:14px 16px;max-width:300px;
+  margin-top:4px;animation:mi .32s ease both;
+}
+.pay-title{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.pay-summary{background:var(--surface3);border-radius:4px;padding:10px 12px;margin-bottom:12px;}
+.pay-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text2);margin-bottom:5px;}
+.pay-row:last-child{margin-bottom:0;}
+.pay-row.total{font-size:13px;font-weight:500;color:var(--text);border-top:1px solid var(--border2);padding-top:8px;margin-top:4px;}
+.pay-row .nonref{font-size:9px;color:var(--red);font-weight:500;letter-spacing:.04em;text-transform:uppercase;}
+.pay-methods{display:flex;gap:6px;margin-bottom:10px;}
+.pay-method{
+  flex:1;padding:8px;border:1px solid var(--border2);border-radius:4px;
+  font-size:11px;font-weight:500;cursor:pointer;text-align:center;
+  background:var(--surface3);transition:all .18s;
+}
+.pay-method.stripe-m{color:#a5a0ff;border-color:rgba(99,91,255,.3);}
+.pay-method.paypal-m{color:#60a5fa;border-color:rgba(0,112,255,.25);}
+.pay-method.stripe-m:hover,.pay-method.stripe-m.sel{background:rgba(99,91,255,.15);border-color:rgba(99,91,255,.6);}
+.pay-method.paypal-m:hover,.pay-method.paypal-m.sel{background:rgba(0,112,255,.12);border-color:rgba(0,112,255,.4);}
+.pay-terms{font-size:10px;color:var(--text3);line-height:1.5;margin-bottom:10px;}
+.pay-terms strong{color:var(--red);}
+.pay-btn{
+  width:100%;font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:10px;border:none;border-radius:3px;cursor:pointer;
+  background:var(--gold);color:#0A0A09;transition:opacity .18s;
+}
+.pay-btn:hover{opacity:.82;}
+.pay-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* Card input row */
+.card-input-row{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.card-field{
+  font-family:'DM Mono',monospace;font-size:12px;
+  background:var(--surface3);border:1px solid var(--border2);
+  border-radius:3px;padding:8px 10px;color:var(--text);outline:none;
+  letter-spacing:.05em;transition:border .18s;width:100%;
+}
+.card-field:focus{border-color:var(--gold);}
+.card-field::placeholder{color:var(--text3);}
+.card-row-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+
+/* Confirmation card */
+.confirm-card{
+  background:var(--green-dim);border:1px solid rgba(74,222,128,.3);
+  border-radius:6px;padding:14px 16px;max-width:300px;
+  margin-top:4px;animation:mi .4s ease both;
+}
+.confirm-icon{font-size:22px;margin-bottom:8px;}
+.confirm-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--green);margin-bottom:6px;}
+.confirm-detail{font-size:11px;color:var(--text2);line-height:1.7;}
+.confirm-ref{
+  font-family:'DM Mono',monospace;font-size:10px;
+  background:var(--surface2);color:var(--gold);
+  border:1px solid var(--border2);border-radius:2px;
+  padding:4px 8px;margin-top:8px;display:inline-block;
+}
+
+/* CRM notification toast */
+.crm-toast{
+  position:absolute;top:16px;right:16px;
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:6px;padding:10px 14px;min-width:240px;
+  animation:toastin .4s ease both;z-index:50;
+}
+@keyframes toastin{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.crm-toast-head{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.crm-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.crm-label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--green);}
+.crm-body{font-size:11px;color:var(--text2);line-height:1.5;}
+.crm-body strong{color:var(--text);}
+
+/* Typing */
+.typing-bub{
+  background:var(--surface3);border-left:2px solid var(--gold);
+  border-radius:3px;padding:11px 13px;
+  display:flex;align-items:center;gap:5px;
+}
+.typing-bub span{width:5px;height:5px;border-radius:50%;background:var(--text3);animation:tb 1.2s infinite;}
+.typing-bub span:nth-child(2){animation-delay:.18s;}
+.typing-bub span:nth-child(3){animation-delay:.36s;}
+@keyframes tb{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-4px);opacity:1;}}
+
+/* Waveform */
+.w-wave{
+  padding:10px 18px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--surface2);
+}
+.wave-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.wave-status{font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.wave-timer{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);}
+#waveCanvas{width:100%;height:36px;display:block;}
+
+/* QRs */
+.qr-wrap{padding:8px 16px 0;display:flex;flex-wrap:wrap;gap:5px;min-height:10px;}
+.qr{
+  font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:400;
+  color:var(--text2);background:var(--surface2);
+  border:1px solid var(--border2);border-radius:2px;
+  padding:5px 10px;cursor:pointer;transition:all .14s;white-space:nowrap;
+}
+.qr:hover{background:var(--gold);color:#0A0A09;border-color:var(--gold);}
+
+/* Input row */
+.w-input-row{padding:10px 16px 12px;display:flex;align-items:center;gap:7px;}
+.w-input{
+  flex:1;font-family:'Instrument Sans',sans-serif;font-size:12.5px;font-weight:300;
+  color:var(--text);background:var(--surface2);
+  border:1px solid var(--border);border-radius:3px;padding:9px 13px;outline:none;transition:border .18s;
+}
+.w-input:focus{border-color:var(--border2);background:var(--surface3);}
+.w-input::placeholder{color:var(--text3);}
+.icon-btn{
+  width:38px;height:38px;border-radius:3px;border:1px solid var(--border2);
+  background:var(--surface2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .18s;flex-shrink:0;
+}
+.icon-btn:hover{background:var(--gold);border-color:var(--gold);}
+.icon-btn:hover svg path,.icon-btn:hover svg rect,.icon-btn:hover svg line{stroke:#0A0A09!important;}
+.icon-btn.mic-on{background:var(--gold);border-color:var(--gold);animation:mr 1.3s infinite;}
+.icon-btn.mic-on svg path,.icon-btn.mic-on svg rect,.icon-btn.mic-on svg line{stroke:#0A0A09!important;}
+@keyframes mr{0%,100%{box-shadow:0 0 0 0 rgba(201,169,110,.3);}50%{box-shadow:0 0 0 7px rgba(201,169,110,0);}}
+.send-btn{
+  width:38px;height:38px;border-radius:3px;background:var(--gold);border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .16s;flex-shrink:0;
+}
+.send-btn:hover{opacity:.78;}
+
+.w-foot{
+  padding:7px 16px 9px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.w-foot-txt{font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.w-foot-txt b{color:var(--gold);}
+
+/* Reset btn */
+.reset-btn{
+  font-family:'Instrument Sans',sans-serif;font-size:10px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 12px;border-radius:3px;border:1px solid var(--border2);
+  background:transparent;color:var(--text3);cursor:pointer;transition:all .15s;
+}
+.reset-btn:hover{border-color:var(--text2);color:var(--text);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="lc">
+      <div class="header">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L14 5.5V10.5L8 14L2 10.5V5.5L8 2Z" stroke="#0A0A09" stroke-width="1.5" fill="none"/><circle cx="8" cy="8" r="2" fill="#0A0A09"/></svg>
+          </div>
+          <div>
+            <div class="brand-name">Sky High Systems</div>
+            <div class="brand-sub">AI Concierge Platform</div>
+          </div>
+        </div>
+        <div class="live-chip"><div class="live-dot"></div>Live Demo</div>
+      </div>
+
+      <div class="hero">
+        <div class="kicker">The killer feature — no one else does this</div>
+        <h1>Book. Pay.<br><span>Non-refundable.</span><br>All in chat.</h1>
+        <p class="sub">Watch an AI concierge take a visitor from "what are your prices?" to a confirmed, paid, non-refundable appointment deposit — without them ever leaving the conversation. No redirects. No phone calls. No chasing.</p>
+
+        <div class="stats">
+          <div class="stat"><div class="stat-val">&lt; 3</div><div class="stat-lbl">Minutes to book + pay</div></div>
+          <div class="stat"><div class="stat-val">0</div><div class="stat-lbl">No-shows with deposit</div></div>
+          <div class="stat"><div class="stat-val">24/7</div><div class="stat-lbl">Always collecting</div></div>
+        </div>
+
+        <!-- Progress flow -->
+        <div class="flow" id="flowSteps">
+          <div class="flow-step" id="fs1"><div class="flow-num">1</div>Qualify</div>
+          <div class="flow-arrow">›</div>
+          <div class="flow-step" id="fs2"><div class="flow-num">2</div>Book slot</div>
+          <div class="flow-arrow">›</div>
+          <div class="flow-step" id="fs3"><div class="flow-num">3</div>Pay deposit</div>
+          <div class="flow-arrow">›</div>
+          <div class="flow-step" id="fs4"><div class="flow-num">4</div>Confirmed</div>
+        </div>
+
+        <!-- Business selector -->
+        <div style="margin-bottom:8px;">
+          <div style="font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;">Demo as a different business</div>
+          <div class="biz-grid" id="bizGrid">
+            <div class="biz-card selected" data-biz="medspa" onclick="selectBiz(this)">
+              <div class="biz-icon">✦</div>
+              <div class="biz-name">Med Spa</div>
+              <div class="biz-desc">Botox consultations</div>
+            </div>
+            <div class="biz-card" data-biz="salon" onclick="selectBiz(this)">
+              <div class="biz-icon">◈</div>
+              <div class="biz-name">Salon / Studio</div>
+              <div class="biz-desc">Hair & beauty bookings</div>
+            </div>
+            <div class="biz-card" data-biz="coach" onclick="selectBiz(this)">
+              <div class="biz-icon">◆</div>
+              <div class="biz-name">Coach / Consultant</div>
+              <div class="biz-desc">Discovery call booking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="integrations">
+          <span class="int-label">Secure payments via</span>
+          <div class="int-badge stripe"><div class="int-dot"></div>Stripe</div>
+          <div class="int-badge paypal"><div class="int-dot"></div>PayPal</div>
+          <button class="reset-btn" onclick="resetDemo()">↺ Reset demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIDGET -->
+  <div class="right" id="rightPanel" style="position:relative;">
+    <div class="widget">
+      <div class="w-head">
+        <div class="w-ava">
+          S
+          <div class="w-ava-status"></div>
+        </div>
+        <div class="w-info">
+          <div class="w-name" id="agentName">Nova — Med Spa Concierge</div>
+          <div class="w-role">Sky High AI &nbsp;·&nbsp; Booking & payments enabled</div>
+        </div>
+        <div class="w-badge">Sky High</div>
+      </div>
+
+      <div class="ctx-bar">
+        <span class="ctx-biz" id="ctxBiz">Lumière Med Spa</span>
+        <span class="ctx-sep">·</span>
+        <span class="ctx-mode" id="ctxMode">Stripe + PayPal · Non-refundable deposits active</span>
+      </div>
+
+      <div class="w-chat" id="chatArea"></div>
+
+      <div class="w-wave">
+        <div class="wave-top">
+          <span class="wave-status" id="waveStatus">Nova is listening</span>
+          <span class="wave-timer" id="waveTimer">00:00</span>
+        </div>
+        <canvas id="waveCanvas"></canvas>
+      </div>
+
+      <div class="qr-wrap" id="qrWrap"></div>
+
+      <div class="w-input-row">
+        <input class="w-input" id="msgInput" type="text" placeholder="Type your question…" />
+        <button class="icon-btn" id="micBtn" onclick="toggleMic()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="2" width="6" height="12" rx="3" stroke="#5A5855" stroke-width="1.6"/>
+            <path d="M5 10a7 7 0 0 0 14 0" stroke="#5A5855" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="12" y1="17" x2="12" y2="21" stroke="#5A5855" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="9" y1="21" x2="15" y2="21" stroke="#5A5855" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="send-btn" onclick="sendMsg()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+            <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" stroke="#0A0A09" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="w-foot"><span class="w-foot-txt">Secure payments by <b>Sky High Systems</b> · PCI-DSS compliant</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── BUSINESS CONFIG ── */
+const BIZ = {
+  medspa:{
+    name:'Lumière Med Spa', agent:'Nova — Med Spa Concierge', deposit:150,
+    service:'Botox Consultation', duration:'45 min', ctxMode:'Stripe + PayPal · Non-refundable deposits active',
+    intro:"Hi! I'm Nova, your AI concierge for Lumière Med Spa 💎 I can answer your questions, check availability, and even secure your appointment with a deposit — all right here. What brings you in today?",
+    replies:["What does Botox cost?","I want to book a consult","What's included?"],
+    faq:{
+      "What does Botox cost?":"Our Botox treatments start at **$12 per unit**, with most areas needing 20–40 units. We also offer a new patient **consultation package** — a 45-minute session with one of our aesthetic nurses to discuss your goals and create a personalised plan. Would you like to book one?",
+      "What's included?":"Your consultation includes a full facial assessment, treatment plan, before photos, and a complimentary skin analysis. If you proceed with treatment on the day, your **$150 consultation deposit is applied to your balance**. Ready to pick a time?",
+    }
+  },
+  salon:{
+    name:'Velvet Salon & Studio', agent:'Mia — Salon Concierge', deposit:75,
+    service:'Colour & Style Appointment', duration:'2 hrs', ctxMode:'Stripe + PayPal · $75 non-refundable deposit',
+    intro:"Hey! Mia here — your AI booking assistant for Velvet Salon ✂️ I can check our stylist availability, tell you about services, and lock in your appointment with a deposit so your slot is guaranteed. What are you after today?",
+    replies:["What colour services do you do?","Book an appointment","How long does it take?"],
+    faq:{
+      "What colour services do you do?":"We specialise in **balayage, full colour, highlights, toning**, and corrective colour. Our senior stylists have 10+ years experience and we use Loreal and Schwarzkopf exclusively. Colour appointments start at $120. Want to book in?",
+      "How long does it take?":"A full colour and style typically runs **2–2.5 hours** depending on hair length and technique. We recommend arriving with dry, unwashed hair. Ready to lock in a time with a small deposit?",
+    }
+  },
+  coach:{
+    name:'Apex Coaching Co.', agent:'Rex — Coaching Concierge', deposit:97,
+    service:'Strategy Discovery Call', duration:'60 min', ctxMode:'Stripe + PayPal · $97 non-refundable deposit',
+    intro:"Hey there — Rex here from Apex Coaching. I help connect serious business owners with our lead coach for a **60-minute strategy session**. A small deposit secures your spot and filters out time-wasters — so the call is 100% focused on your results. What's your current biggest challenge?",
+    replies:["What do you coach on?","How does the call work?","I'm ready to book"],
+    faq:{
+      "What do you coach on?":"Apex specialises in **revenue growth, sales systems, and scaling service businesses** from $10K to $100K/month. Our lead coach has worked with 300+ founders. The discovery call is where we assess fit and build your 90-day roadmap. Ready to get on the calendar?",
+      "How does the call work?":"You'll get a private 60-min Zoom with our lead coach. Before the call we send a short prep form. After, you receive a written action plan within 48 hours. The **$97 deposit** comes off your first coaching package if you move forward. Shall I check availability?",
+    }
+  }
+};
+
+/* ── STATE ── */
+let currentBiz = 'medspa';
+let flowStep = 0;
+let busy = false;
+let waveActive = false;
+let wavePhase = 0;
+let isListening = false;
+let micTO, timerInterval, timerSec = 0;
+let pickedSlot = null;
+let pickedMethod = null;
+
+/* ── WAVEFORM ── */
+const cv = document.getElementById('waveCanvas');
+const cx = cv.getContext('2d');
+function resizeWave(){cv.width=cv.offsetWidth*devicePixelRatio;cv.height=cv.offsetHeight*devicePixelRatio;cx.scale(devicePixelRatio,devicePixelRatio);}
+resizeWave();window.addEventListener('resize',resizeWave);
+function drawWave(){
+  const w=cv.offsetWidth,h=cv.offsetHeight;cx.clearRect(0,0,w,h);
+  const bars=48,bw=2.5,gap=(w-bars*bw)/(bars+1);
+  for(let i=0;i<bars;i++){
+    const x=gap+i*(bw+gap);
+    let amp;
+    if(waveActive){const s1=Math.sin(wavePhase*2.4+i*.42)*.44+.44,s2=Math.sin(wavePhase*1.6+i*.75+1)*.28+.28,s3=Math.sin(wavePhase*3.2+i*.3+2.4)*.14;amp=(s1+s2+s3)*.54+.15;}
+    else{amp=Math.sin(i*.48)*.07+.13+Math.sin(wavePhase*.4+i*.2)*.04;}
+    const bh=Math.max(3,amp*h*.82),y=(h-bh)/2;
+    cx.fillStyle=`rgba(201,169,110,${waveActive?(.25+amp*.75):.15})`;
+    cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,bw,bh,1.5);else cx.rect(x,y,bw,bh);cx.fill();
+  }
+  wavePhase+=waveActive?.075:.012;requestAnimationFrame(drawWave);
+}
+drawWave();
+
+/* ── TIMER ── */
+function startTimer(){timerSec=0;clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSec++;const m=String(Math.floor(timerSec/60)).padStart(2,'0'),s=String(timerSec%60).padStart(2,'0');document.getElementById('waveTimer').textContent=`${m}:${s}`;},1000);}
+function stopTimer(){clearInterval(timerInterval);document.getElementById('waveTimer').textContent='00:00';}
+
+/* ── FLOW STEPS ── */
+function setFlowStep(n){
+  ['fs1','fs2','fs3','fs4'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.classList.remove('done','active');
+    if(i+1<n)el.classList.add('done');
+    if(i+1===n)el.classList.add('active');
+  });
+  flowStep=n;
+}
+
+/* ── CHAT ── */
+function addMsg(text,role,delay=0){
+  return new Promise(res=>{
+    setTimeout(()=>{
+      const chat=document.getElementById('chatArea');
+      const wrap=document.createElement('div');wrap.className=`msg ${role}`;
+      if(role==='agent'){const who=document.createElement('div');who.className='msg-who';who.textContent='Nova';wrap.appendChild(who);}
+      const bub=document.createElement('div');bub.className='msg-bubble';
+      bub.innerHTML=text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+      wrap.appendChild(bub);chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;res();
+    },delay);
+  });
+}
+
+function showTyping(){
+  const chat=document.getElementById('chatArea');
+  const el=document.createElement('div');el.id='typingEl';el.className='msg agent';
+  el.innerHTML=`<div class="msg-who">${BIZ[currentBiz].agent.split('—')[0].trim()}</div><div class="typing-bub"><span></span><span></span><span></span></div>`;
+  chat.appendChild(el);chat.scrollTop=chat.scrollHeight;
+  waveActive=true;startTimer();
+  document.getElementById('waveStatus').textContent=`${BIZ[currentBiz].agent.split('—')[0].trim()} is speaking`;
+}
+function removeTyping(){
+  const el=document.getElementById('typingEl');if(el)el.remove();
+  waveActive=false;stopTimer();
+  document.getElementById('waveStatus').textContent=`${BIZ[currentBiz].agent.split('—')[0].trim()} is listening`;
+}
+
+/* ── SLOT PICKER ── */
+function addSlotPicker(){
+  const biz=BIZ[currentBiz];
+  const chat=document.getElementById('chatArea');
+  const wrap=document.createElement('div');wrap.className='msg agent';
+  const who=document.createElement('div');who.className='msg-who';who.textContent=biz.agent.split('—')[0].trim();
+  wrap.appendChild(who);
+  const picker=document.createElement('div');picker.className='slot-picker';
+  const slots=[
+    {day:'Tue 18 Mar',time:'10:00 AM',avail:true},
+    {day:'Tue 18 Mar',time:'2:00 PM',avail:true},
+    {day:'Wed 19 Mar',time:'11:00 AM',avail:true},
+    {day:'Wed 19 Mar',time:'4:00 PM',avail:false},
+    {day:'Thu 20 Mar',time:'9:00 AM',avail:true},
+    {day:'Fri 21 Mar',time:'3:00 PM',avail:true},
+  ];
+  picker.innerHTML=`<div class="slot-title">Select your preferred time — ${biz.duration} · ${biz.service}</div><div class="slot-grid" id="slotGrid"></div>`;
+  wrap.appendChild(picker);chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;
+  const grid=document.getElementById('slotGrid');
+  slots.forEach((s,i)=>{
+    const btn=document.createElement('div');
+    btn.className='slot'+(s.avail?'':' unavail');
+    btn.innerHTML=`<div style="font-size:9px;color:var(--text3);margin-bottom:2px;">${s.day}</div>${s.time}`;
+    if(s.avail)btn.onclick=()=>pickSlot(btn,s,i);
+    grid.appendChild(btn);
+  });
+  setFlowStep(2);
+}
+
+function pickSlot(btn,slot,idx){
+  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('picked'));
+  btn.classList.add('picked');
+  pickedSlot=slot;
+  document.getElementById('qrWrap').innerHTML='';
+  setTimeout(async()=>{
+    showTyping();
+    await new Promise(r=>setTimeout(r,1200));
+    removeTyping();
+    await addMsg(`Perfect — **${slot.time} on ${slot.day}** is yours. To lock that in, I'll collect a **non-refundable $${BIZ[currentBiz].deposit} deposit** right now. This guarantees your slot and is deducted from your total on the day. Which payment method would you prefer?`,'agent');
+    addPaymentCard();
+    setFlowStep(3);
+  },300);
+}
+
+/* ── PAYMENT CARD ── */
+function addPaymentCard(){
+  const biz=BIZ[currentBiz];
+  const chat=document.getElementById('chatArea');
+  const wrap=document.createElement('div');wrap.className='msg agent';
+  const who=document.createElement('div');who.className='msg-who';who.textContent='Secure Payment';wrap.appendChild(who);
+  const card=document.createElement('div');card.className='pay-card';
+  card.innerHTML=`
+    <div class="pay-title">Secure your booking</div>
+    <div class="pay-summary">
+      <div class="pay-row"><span>${biz.service}</span><span>${biz.duration}</span></div>
+      <div class="pay-row"><span>${pickedSlot.day} · ${pickedSlot.time}</span><span style="color:var(--text3)">confirmed</span></div>
+      <div class="pay-row total"><span>Deposit due now <span class="nonref">non-refundable</span></span><span>$${biz.deposit}.00</span></div>
+    </div>
+    <div class="pay-methods">
+      <div class="pay-method stripe-m" id="pm-stripe" onclick="selectMethod('stripe')">💳 Stripe</div>
+      <div class="pay-method paypal-m" id="pm-paypal" onclick="selectMethod('paypal')">🅿 PayPal</div>
+    </div>
+    <div class="card-input-row" id="cardInputs" style="display:none;">
+      <input class="card-field" id="ccNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCC(this)"/>
+      <div class="card-row-2">
+        <input class="card-field" id="ccExp" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"/>
+        <input class="card-field" id="ccCvc" placeholder="CVC" maxlength="3"/>
+      </div>
+    </div>
+    <div class="pay-terms">By paying you agree to our booking terms. <strong>This deposit is strictly non-refundable</strong> — cancellations within 24 hours of your appointment will forfeit the full deposit.</div>
+    <button class="pay-btn" id="payBtn" onclick="processPayment()" disabled>Select payment method</button>`;
+  wrap.appendChild(card);chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;
+}
+
+function selectMethod(m){
+  pickedMethod=m;
+  document.getElementById('pm-stripe').classList.toggle('sel',m==='stripe');
+  document.getElementById('pm-paypal').classList.toggle('sel',m==='paypal');
+  const inputs=document.getElementById('cardInputs');
+  if(m==='stripe'){inputs.style.display='flex';}else{inputs.style.display='none';}
+  const btn=document.getElementById('payBtn');
+  btn.disabled=false;
+  btn.textContent=m==='stripe'?`Pay $${BIZ[currentBiz].deposit} with Stripe`:`Pay $${BIZ[currentBiz].deposit} with PayPal`;
+}
+function fmtCC(el){let v=el.value.replace(/\D/g,'').substring(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim();}
+function fmtExp(el){let v=el.value.replace(/\D/g,'');if(v.length>2)v=v.substring(0,2)+' / '+v.substring(2,4);el.value=v;}
+
+async function processPayment(){
+  const btn=document.getElementById('payBtn');
+  btn.disabled=true;btn.textContent='Processing…';
+  waveActive=true;
+  await new Promise(r=>setTimeout(r,2200));
+  waveActive=false;
+  btn.textContent='✓ Payment confirmed';
+  btn.style.background='var(--green)';btn.style.color='#000';
+  setTimeout(()=>{
+    showCRMToast();
+    addConfirmation();
+    setFlowStep(4);
+  },600);
+}
+
+/* ── CONFIRMATION ── */
+async function addConfirmation(){
+  const biz=BIZ[currentBiz];
+  const ref='SHS-'+Math.random().toString(36).substring(2,8).toUpperCase();
+  const chat=document.getElementById('chatArea');
+  const wrap=document.createElement('div');wrap.className='msg agent';
+  const who=document.createElement('div');who.className='msg-who';who.textContent='Booking Confirmed';wrap.appendChild(who);
+  const card=document.createElement('div');card.className='confirm-card';
+  card.innerHTML=`
+    <div class="confirm-icon">✓</div>
+    <div class="confirm-title">You're booked in!</div>
+    <div class="confirm-detail">
+      <strong>${biz.service}</strong><br>
+      ${pickedSlot.day} at ${pickedSlot.time}<br>
+      Deposit paid: $${biz.deposit}.00 (${pickedMethod==='stripe'?'Stripe':'PayPal'})<br>
+      Receipt sent to your email.<br><br>
+      We'll send a reminder 24 hrs before. If you need to reschedule, please do so <strong>more than 24 hrs in advance</strong> to protect your deposit.
+    </div>
+    <div class="confirm-ref">${ref}</div>`;
+  wrap.appendChild(card);chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;
+  await new Promise(r=>setTimeout(r,800));
+  await addMsg(`All done! 🎉 Your booking is confirmed and a receipt for **$${biz.deposit}** has been sent to your email. Is there anything else you'd like to know before your appointment?`,'agent');
+  setQR(["What should I bring?","Can I reschedule?","Tell a friend"]);
+}
+
+/* ── CRM TOAST ── */
+function showCRMToast(){
+  const biz=BIZ[currentBiz];
+  const t=document.createElement('div');t.className='crm-toast';
+  t.innerHTML=`<div class="crm-toast-head"><div class="crm-dot"></div><span class="crm-label">CRM auto-updated</span></div>
+    <div class="crm-body">New lead added to pipeline<br><strong>${pickedSlot.day} ${pickedSlot.time}</strong> · $${biz.deposit} deposit collected<br>Sky High CRM · Calendar synced · Receipt sent</div>`;
+  document.getElementById('rightPanel').appendChild(t);
+  setTimeout(()=>t.remove(),4500);
+}
+
+/* ── QR ── */
+function setQR(replies){
+  const wrap=document.getElementById('qrWrap');wrap.innerHTML='';
+  (replies||[]).forEach(r=>{
+    const b=document.createElement('button');b.className='qr';b.textContent=r;
+    b.onclick=()=>handleMsg(r);wrap.appendChild(b);
+  });
+}
+
+/* ── HANDLE MSG ── */
+async function handleMsg(text){
+  if(busy)return;busy=true;
+  document.getElementById('qrWrap').innerHTML='';
+  waveActive=true;
+  document.getElementById('waveStatus').textContent='You are speaking';
+  await addMsg(text,'user');
+  await new Promise(r=>setTimeout(r,350));
+  waveActive=false;
+  showTyping();
+  await new Promise(r=>setTimeout(r,1300+Math.random()*400));
+  removeTyping();
+
+  const biz=BIZ[currentBiz];
+
+  if(text==="I want to book a consult"||text==="I'm ready to book"||text==="Book an appointment"){
+    await addMsg(`Great! Let me pull up our next available slots for a **${biz.service}** (${biz.duration}). Pick the time that works best for you — we'll secure it with a **$${biz.deposit} deposit** once you choose.`,'agent');
+    addSlotPicker();
+    busy=false;return;
+  }
+  if(biz.faq[text]){
+    await addMsg(biz.faq[text],'agent');
+    setQR([...biz.replies.filter(r=>r!==text)]);
+    busy=false;return;
+  }
+  // Late stage replies
+  const lateReplies={
+    "What should I bring?":"Just yourself! No makeup for skin treatments, wear comfortable clothing. We'll handle everything else. Any questions on the day, just message here.",
+    "Can I reschedule?":"You can reschedule up to **24 hours before your appointment** at no charge — your deposit transfers to the new slot. Inside 24 hours, the deposit is forfeited per our booking terms.",
+    "Tell a friend":"Love it! You can share this booking link with a friend. If they book using your referral, you'll both receive **10% off your next visit**. Want me to generate your referral link?",
+  };
+  if(lateReplies[text]){
+    await addMsg(lateReplies[text],'agent');
+    setQR(["Book another appointment","Tell a friend","That's all, thanks!"]);
+    busy=false;return;
+  }
+  await addMsg("Great question! Let me make sure you're fully prepared. Is there anything else about your upcoming appointment I can help clarify?",'agent');
+  setQR(["What should I bring?","Can I reschedule?","That's all, thanks!"]);
+  busy=false;
+}
+
+function sendMsg(){const inp=document.getElementById('msgInput');const txt=inp.value.trim();if(!txt)return;inp.value='';handleMsg(txt);}
+document.getElementById('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
+
+/* ── MIC ── */
+function toggleMic(){
+  const btn=document.getElementById('micBtn');
+  if(!isListening){isListening=true;btn.classList.add('mic-on');waveActive=true;document.getElementById('waveStatus').textContent='Listening…';micTO=setTimeout(()=>{isListening=false;btn.classList.remove('mic-on');waveActive=false;document.getElementById('waveStatus').textContent=`${BIZ[currentBiz].agent.split('—')[0].trim()} is listening`;},3000);}
+  else{clearTimeout(micTO);isListening=false;btn.classList.remove('mic-on');waveActive=false;}
+}
+
+/* ── BIZ SWITCH ── */
+function selectBiz(el){
+  document.querySelectorAll('.biz-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  currentBiz=el.dataset.biz;
+  const biz=BIZ[currentBiz];
+  document.getElementById('agentName').textContent=biz.agent;
+  document.getElementById('ctxBiz').textContent=biz.name;
+  document.getElementById('ctxMode').textContent=biz.ctxMode;
+  resetDemo();
+}
+
+/* ── RESET ── */
+function resetDemo(){
+  busy=false;flowStep=0;pickedSlot=null;pickedMethod=null;waveActive=false;stopTimer();
+  document.getElementById('chatArea').innerHTML='';
+  document.getElementById('qrWrap').innerHTML='';
+  document.getElementById('waveStatus').textContent=`${BIZ[currentBiz].agent.split('—')[0].trim()} is listening`;
+  ['fs1','fs2','fs3','fs4'].forEach(id=>document.getElementById(id).classList.remove('done','active'));
+  setFlowStep(1);
+  const biz=BIZ[currentBiz];
+  addMsg(biz.intro,'agent').then(()=>setQR(biz.replies));
+}
+
+/* ── INIT ── */
+setFlowStep(1);
+resetDemo();
+</script>
+</body>
+</html>
